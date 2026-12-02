@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 30361)
-Total output lines: 1618
-
 /* Independently authored stock V16 guide. Sources distinguish the older PDF from the V16 release. */
 (() => {
   const locales = {
@@ -818,7 +815,23 @@ Total output lines: 1618
         "keywords": "官方 原厂 开始 声音 录音 stock official first sound REC SEQ",
         "sources": [
           "controls",
-        …361 tokens truncated…l><p>The popup closes after roughly three idle seconds. Target, preset and quick-control changes restart that timer.</p>",
+          "sequence",
+          "save",
+          "v16"
+        ],
+        "sections": [
+          {
+            "id": "before-start",
+            "title": "Check V16 first",
+            "body": "<p>This guide targets stock <strong>V16</strong>, published on the download page on 2026-10-21 and checked on 2026-12-02. Press GLO and check the firmware version on its last page. A Voice is a timbral part; eight parts share a total of 20 synthesis voices.</p><aside class=\"callout\"><p>The older 31-page manual still supplies basic FM parameters. Its 12-note limit, 16-step limit, Chain, old CC map and saving descriptions are superseded by V16. FM1 Open is a separate firmware.</p></aside>",
+            "sources": [
+              "v16"
+            ]
+          },
+          {
+            "id": "first-sound",
+            "title": "Choose a part and play",
+            "body": "<ol class=\"steps\"><li>Lower MASTER, power on and press HOME.</li><li>Open PRESETS, choose Voice1–Voice8 at the top, then choose preset 001–128.</li><li>In normal mode KNOB 1–4 adjust that part’s MIDI Ch, Level, Pan and On/Off. Check that it is on and its level is nonzero.</li><li>Play and raise MASTER carefully. External MIDI must match the target part’s receive channel; assign several parts the same channel to layer them.</li><li>Use OCT− / OCT+ for octaves; press both to reset octave and keyboard transpose. Headphones mute the internal speaker.</li></ol><p>The popup closes after roughly three idle seconds. Target, preset and quick-control changes restart that timer.</p>",
             "sources": [
               "v16"
             ]
