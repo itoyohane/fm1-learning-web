@@ -8,7 +8,7 @@ import { serveResource } from '../scripts/dev-server.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const context = vm.createContext({ window: {} });
-for (const file of ['content.js', 'content-en.js', 'content-official.js', 'content-sloop.js', 'content-jiant.js', 'firmwares.js', 'locales.js', 'core.js']) vm.runInContext(readFileSync(path.join(root, 'src', file), 'utf8'), context);
+for (const file of ['content.js', 'content-en.js', 'content-official.js', 'content-sloop.js', 'content-skiff.js', 'content-jiant.js', 'firmwares.js', 'locales.js', 'core.js']) vm.runInContext(readFileSync(path.join(root, 'src', file), 'utf8'), context);
 const { pages, sources } = context.window.FeluccaManual;
 const locales = context.window.FeluccaLocales;
 const { parseRoute, formatRoute, firmwareDestination, formatControlLabels, formatControlText, buildSearchIndex, search, excerpt, tokenize, groupResults, moveSelection, readingAnchor, isComposing } = context.window.FeluccaCore;
@@ -141,7 +141,7 @@ test('preview handler serves HTML, CSS and scripts without exposing private file
   const head = await serveResource(new Request('http://local.preview/src/content.js', { method: 'HEAD' }));
   assert.equal(head.status, 200);
   assert.equal(await head.text(), '');
-  for (const file of ['content-en.js', 'content-official.js', 'content-sloop.js', 'content-jiant.js', 'firmwares.js', 'locales.js']) {
+  for (const file of ['content-en.js', 'content-official.js', 'content-sloop.js', 'content-skiff.js', 'content-jiant.js', 'firmwares.js', 'locales.js']) {
     const response = await serveResource(new Request('http://local.preview/src/' + file));
     assert.equal(response.status, 200);
     assert.match(response.headers.get('content-type'), /javascript/);
@@ -249,7 +249,7 @@ test('query normalization is repeatable and punctuation cannot become a regular 
 });
 
 test('firmware-qualified links override saved preferences and legacy links stay on Felucca', () => {
-  for (const id of ['official', 'felucca', 'sloop']) {
+  for (const id of ['official', 'felucca', 'sloop', 'skiff', 'jiant']) {
     const route = parseRoute(formatRoute(id, 'saving', 'save-preset'), id === 'official' ? 'felucca' : 'official');
     assert.equal(route.firmwareId, id);
     assert.equal(route.pageId, 'saving');
@@ -279,8 +279,8 @@ test('firmware switching restores a valid previous location or a matching chapte
   assert.equal(firmwareDestination('sloop', current, sloop, null), '#/sloop/controls/gestures');
 });
 
-test('All four firmware guides provide complete translations, links and scoped sources', () => {
-  assert.deepEqual(Object.keys(firmwares).sort(), ['felucca', 'jiant', 'official', 'sloop']);
+test('Felucca, SLOOP, SKIFF, JIANT and stock guides provide complete translations, links and scoped sources', () => {
+  assert.deepEqual(Object.keys(firmwares).sort(), ['felucca', 'jiant', 'official', 'skiff', 'sloop']);
   for (const [firmwareId, firmware] of Object.entries(firmwares)) {
     assert.equal(firmware.id, firmwareId);
     const zh = firmware.locales.zh;
@@ -298,9 +298,13 @@ test('All four firmware guides provide complete translations, links and scoped s
           const source = manual.sources[id];
           assert.ok(source?.title, `${firmwareId}/${page.id}/${id}`);
           if (firmwareId === 'official') {
-            assert.equal(source.document, 'FM-1-manual.pdf');
-            assert.equal(source.url, undefined);
-            assert.ok(source.pages.every((number) => Number.isInteger(number) && number >= 1 && number <= 31));
+            assert.ok(source.document);
+            if (source.pages) {
+              assert.equal(source.document, 'FM-1-manual.pdf');
+              assert.ok(source.pages.every((number) => Number.isInteger(number) && number >= 1 && number <= 31));
+            }
+            if (source.url) assert.match(source.url, /^https:\/\//);
+            else assert.ok(source.pages?.length, 'offline PDF source needs real page references');
           } else assert.match(source.url, /^https:\/\//);
         }
         for (const section of page.sections) {
@@ -339,19 +343,14 @@ test('SLOOP search finds its own recording and performance instructions in both 
   }
 });
 
-test('SLOOP follows 2.8.3 operations and retains its distinct layer controls', () => {
+test('SLOOP pins current release evidence and distinguishes it from Felucca and SKIFF', () => {
   const sloop = firmwares.sloop.locales.zh;
-  const body = (pageId, sectionId) => sloop.pages.find((page) => page.id === pageId).sections.find((item) => item.id === sectionId).body;
-  assert.equal(sloop.version, '2.8.3');
-  assert.equal(sloop.checkedAt, '2026-10-28');
-  assert.match(body('controls', 'gestures'), /按住功能键 \+ 短按 HOME/);
-  assert.doesNotMatch(body('controls', 'gestures'), /双击/);
-  assert.match(body('live-recording', 'free-take'), /下一个第一拍/);
-  assert.match(body('step-recording', 'detail'), /VEL 1–127/);
-  assert.match(body('saving', 'save-project'), /SECTION/);
-  assert.match(body('presets', 'engine-list'), /DIGITAL/);
-  assert.doesNotMatch(body('presets', 'engine-list'), /SLICE/);
-  assert.match(body('sources', 'version'), /5eb24c1/);
+  assert.equal(sloop.version, '2.8.5');
+  assert.equal(sloop.checkedAt, '2026-12-02');
+  assert.ok(Object.values(sloop.sources).some(source => source.url.includes('bac9c05ea7627449405aa10e48da21d75b6c8c56')));
+  const all = sloop.pages.flatMap(page => page.sections.map(section => section.body)).join(' ');
+  for (const label of ['NOTES', 'SECTION', 'MIDI', 'HOLD', 'QUANT']) assert.ok(all.includes(label), label);
+  assert.doesNotMatch(all, /双击保持快捷层/);
 });
 
 test('Felucca uses the physical SEL label while preserving screen names and routing values', () => {
@@ -368,8 +367,8 @@ test('Felucca uses the physical SEL label while preserving screen names and rout
     for (const page of manual.pages) for (const section of page.sections) {
       assert.doesNotMatch(section.body, /<kbd>SCL<\/kbd>|(?:短按|长按|双击|Tap|Hold) SCL/);
     }
-    assert.match(manual.sources.input.url, /\/v1\.7\.0\//);
-    assert.equal(manual.version, '1.7.0');
+    assert.match(manual.sources.input.url, /v1\.8\.4|a099e112dafc1654127ad5c9e560257dd0d31159/);
+    assert.equal(manual.version, '1.8.4');
   }
 });
 
@@ -379,8 +378,8 @@ test('reviewed instructions retain recording prerequisites and separate firmware
   assert.match(body('felucca', 'saving', 'load-backup'), /备份不包含 FM6 外部音色库/);
   assert.match(body('felucca', 'step-recording', 'chord-entry'), /单音模式只保留一个音/);
   assert.match(body('sloop', 'presets', 'choose'), /KNOB 2/);
-  assert.match(body('sloop', 'sources', 'version'), /5eb24c1/);
-  assert.match(firmwares.sloop.locales.zh.sources.guide.url, /5eb24c1dc18261a85c193e8b28318944690e58fd/);
+  assert.match(body('sloop', 'sources', 'version'), /2\.8\.5/);
+  assert.match(firmwares.sloop.locales.zh.sources.guide.url, /bac9c05ea7627449405aa10e48da21d75b6c8c56/);
   assert.match(body('official', 'controls', 'gestures'), /<kbd>PIT<\/kbd>/);
   assert.doesNotMatch(body('official', 'shortcuts', 'buttons'), /OCT±/);
 });
@@ -403,52 +402,61 @@ test('stock instructions preserve key differences established by the supplied ma
   const stock = new Map(firmwares.official.locales.zh.pages.map((page) => [page.id, page]));
   const body = (pageId, sectionId) => stock.get(pageId).sections.find((item) => item.id === sectionId).body;
   assert.match(body('controls', 'knobs'), /32 种 FM 算法/);
-  assert.match(body('saving', 'save-preset'), /长按/);
+  assert.match(body('saving', 'save-preset'), /ALL.*Globe.*Preset.*Pattern/);
   assert.match(body('step-recording', 'record'), /先开 SEQ/);
-  assert.match(body('step-recording', 'pages'), /PRESETS 无效/);
+  assert.match(body('step-recording', 'pages'), /Pattern1–Pattern16/);
   assert.match(body('settings', 'reset'), /上一次导入/);
-  assert.match(body('midi', 'audio'), /没有确认 USB 音频/);
+  assert.match(body('midi', 'audio'), /USB Loopback/);
   assert.match(body('modulation', 'envelope'), /再次按 ENV 会关闭/);
   assert.equal(firmwares.official.locales.zh.manualRevision, '2026-08-10');
-  assert.equal(firmwares.official.locales.zh.version, undefined);
+  assert.equal(firmwares.official.locales.zh.version, 'V16');
 });
 
-test('JIANT routes, restored locations and bilingual search stay in their own guide', () => {
-  assert.equal(parseRoute('#/jiant').firmwareId, 'jiant');
-  assert.equal(parseRoute('#/jiant/samples/load').sectionId, 'load');
-  const firmware = firmwares.jiant;
-  assert.equal(firmwareDestination('jiant', parseRoute('#/sloop/song/chain'), firmware.locales.zh.pages, '#/jiant/saving/arrange'), '#/jiant/saving/arrange');
+
+test('SKIFF has isolated bilingual teaching, current sources and reachable deep links', () => {
+  const skiff = firmwares.skiff;
+  assert.equal(skiff.locales.zh.version, '2.7.2');
   for (const language of ['zh', 'en']) {
-    const manual = firmware.locales[language];
-    const alternate = firmware.locales[language === 'zh' ? 'en' : 'zh'];
-    const index = buildSearchIndex(manual.pages, alternate.pages);
-    for (const [query, pageId, sectionId] of [
-      ['采样库', 'samples', 'load'], ['project backups', 'samples', 'limits'],
-      ['GLO G4', 'sound-design', 'macros'], ['ARRANGE', 'saving', 'arrange'],
-    ]) assert.ok(search(index, query).some(result => result.pageId === pageId && result.sectionId === sectionId), `${language}: ${query}`);
-    assert.equal(search(index, 'hugelton').length, 0);
-    assert.equal(search(index, 'd30d655').length, 0);
-    assert.match(manual.sources.readme.url, /c6e7aa189525043806e6b3052dd1f8b3c39c3e33/);
+    const manual = skiff.locales[language];
+    assert.ok(manual.pages.length >= 18, 'a complete guide needs more than an overview');
+    assert.ok(Object.values(manual.sources).some(source => /392c1dfab4d8d2700e0d24f1ef61cc071d2529ab|v2\.7\.2/.test(source.url)));
+    const index = buildSearchIndex(manual.pages, skiff.locales[language === 'zh' ? 'en' : 'zh'].pages);
+    for (const query of ['SHIFT', 'PERFORM', 'UNDO', 'MIDI', 'USB', 'Ratchet']) assert.ok(search(index, query).length, `${language}: ${query}`);
+    assert.equal(search(index, 'Globe Saved').length, 0);
   }
+  assert.equal(parseRoute('#/skiff').firmwareId, 'skiff');
+  const first = skiff.locales.en.pages[0];
+  assert.equal(firmwareDestination('skiff', parseRoute('#/official/missing'), skiff.locales.en.pages, null), formatRoute('skiff', first.id));
 });
 
-test('updated firmware instructions preserve branch boundaries and actionable control changes', () => {
-  const body = (firmware, page, section) => firmwares[firmware].locales.zh.pages.find(p => p.id === page).sections.find(s => s.id === section).body;
-  assert.match(body('sloop', 'drums', 'grid'), /OCT− \/ OCT\+/);
-  assert.match(body('sloop', 'drums', 'grid'), /grid、kit、sound/);
-  assert.doesNotMatch(body('sloop', 'drums', 'grid'), /前四个黑键选择/);
-  assert.match(body('sloop', 'step-recording', 'entry'), /KNOB 1.*KNOB 2.*KNOB 3.*KNOB 4/);
-  assert.match(body('sloop', 'live-recording', 'tempo'), /QUANT.*OFF.*NUDGE/);
-  assert.match(body('felucca', 'sources', 'update-170'), /2ND CORE.*BETA.*OFF/);
-  assert.match(body('jiant', 'quick-start', 'before-start'), /0.9.18.*0.9.9-par/);
-  assert.match(body('jiant', 'samples', 'limits'), /6144.*5406/);
-  assert.match(body('jiant', 'samples', 'limits'), /par10.*ADD.*par13b.*SAMPLE/);
-  assert.match(body('jiant', 'sources', 'version'), /0.6.30/);
+test('JIANT covers the current public build, installation, sequencing, songs and recovery in both languages', () => {
+  const guide = firmwares.jiant;
+  assert.equal(guide.locales.zh.version, 'V10.8.78');
+  assert.equal(guide.locales.en.version, 'V10.8.78');
+  assert.equal(guide.locales.zh.checkedAt, '2026-12-02');
+  for (const language of ['zh', 'en']) {
+    const manual = guide.locales[language];
+    const index = buildSearchIndex(manual.pages, guide.locales[language === 'zh' ? 'en' : 'zh'].pages);
+    for (const suggestion of guide.suggestions) assert.ok(index.some((item) => `${item.pageId}/${item.sectionId}` === suggestion), suggestion);
+    for (const [query, pageId] of [['V10.8.78', 'sources'], ['REC', 'sequencer'], ['MATH', 'generator']]) {
+      assert.ok(search(index, query).some((item) => item.pageId === pageId), `${language}: ${query}`);
+    }
+  }
+  assert.equal(parseRoute('#/jiant/sequencer/step-edit').firmwareId, 'jiant');
+  assert.equal(parseRoute('#/jiant/installation/update-notes').sectionId, 'update-notes');
+  assert.equal(firmwareDestination('jiant', parseRoute('#/official/missing'), guide.locales.zh.pages, null), '#/jiant/quick-start');
+  assert.match(guide.locales.zh.sources.manual.url, /4c47c8247a5f2cfdbe05e9b6643312288d59fbdd/);
+  assert.match(guide.locales.zh.sources.source.url, /4c47c8247a5f2cfdbe05e9b6643312288d59fbdd/);
 });
 
-test('new guide is served as a JavaScript asset', async () => {
-  const response = await serveResource(new Request('http://local.preview/src/content-jiant.js'));
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get('content-type'), /javascript/);
-  assert.match(await response.text(), /FM1JiantLocales/);
+test('stock V16 covers the new parts, FX storage, USB routing and arranger boundaries', () => {
+  for (const language of ['zh', 'en']) {
+    const manual = firmwares.official.locales[language];
+    const all = manual.pages.flatMap(page => page.sections.map(section => section.body)).join(' ');
+    for (const token of ['20', '64', '128', 'CC11', 'CC121', '70–73', '90–93', 'Loopback', 'Bank Export', 'More Unsaved']) assert.ok(all.includes(token), `${language}: ${token}`);
+    assert.ok(manual.pages.some(page => page.id === 'arrangement'));
+    assert.ok(manual.pages.some(page => page.id === 'multitimbral'));
+    assert.ok(manual.sources.v16.url.includes('forum.m-vave.com/topic/23'));
+    assert.equal(manual.checkedAt, '2026-12-02');
+  }
 });

@@ -55,12 +55,9 @@ Local Radix Slate and Indigo sRGB values now cover light/dark surfaces, interact
 
 Validation: `npm test`, `npm run build`, `npm run test:sites`, source checks and `git diff --check`. Preview startup was attempted with the local server and failed with `listen EPERM` on 127.0.0.1:4173. No browser executable or browser tool is available. Desktop/laptop/tablet/mobile rendering, optical alignment, external-logo tint and focus/history interactions have not been visually verified; no screenshot or visual pass is claimed.
 
-## Firmware documentation update (2026-10-28)
 
-Current check supersedes the earlier unavailable-browser limitation for the flows below. Preserved the existing layout and styles; added JIANT through the same selector and firmware registry. Its ten bilingual chapters share section IDs; all four guides total 59 chapters per language. Kept JIANT navigation groups contiguous.
+## Firmware documentation refresh (2026-12-02)
 
-- Chromium via a temporary Playwright Core install outside the repository; desktop 1440×1000 and mobile/touch 390×844.
-- Opened JIANT deep links; verified Chinese → English keeps the hash, Chinese search returns results in the English guide, ArrowDown/Enter opens a JIANT destination, and switching SLOOP → JIANT restores a valid location.
-- No page script errors; no horizontal overflow on the SAMPLE page at either size. Inspected desktop and mobile screenshots. Screenshots are temporary local QA artifacts, not published assets.
-- Automated checks cover bilingual structures, section IDs, sources, search isolation, legacy Felucca routes, new JIANT assets and specific updated SLOOP instructions. Build and Sites worker checks cover packaging.
-- No physical FM-1, flashing, MIDI transfer or audio verification. JIANT editions remain distinct. Official product-page retrieval returned HTTP 403; the supplied official manual revision remains unchanged.
+Updated teaching content to Felucca 1.8.4, SLOOP 2.8.5 and stock V16, and added the SKIFF 2.7.2 bilingual guide. See `docs/version-baselines.md` for release commits, chapter counts and source coverage. No visual redesign was applied. Added the fourth guide to the native firmware selector, namespaced routes, bilingual search, static preview allowlist and offline build. All existing chapter/section IDs were compared against the prior checkout and retained.
+
+The 30 direct manual/content/search checks and four direct hosting checks pass; the offline/Sites build succeeds and includes `dist/client/src/content-skiff.js`. `git diff --check` passes. The local preview was attempted again on 127.0.0.1:4173 and failed with `listen EPERM`; no browser tool is available. Browser switching/scroll/focus and hardware execution were not exercised, and no visual pass is claimed. Stock V16 is documented from primary release notes; unavailable new control mappings remain explicit evidence gaps.

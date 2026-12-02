@@ -1,497 +1,149 @@
-/* Independently written bilingual JIANT guide. Evidence and branch boundaries: docs/jiant-source.md. */
+/* JIANT FM guide, based on public V10.8.78 build source commit
+ * 4c47c8247a5f2cfdbe05e9b6643312288d59fbdd and documentation revision
+ * 1ec5adede77ab151e34302240f7380b1832021c6 (2026-12-01).
+ * Operation boundaries and version notes: docs/jiant-source.md. */
 (() => {
-  const chapters = [
-  {
-    "id": "quick-start",
-    "group": [
-      "入门",
-      "Getting started"
-    ],
-    "title": [
-      "快速开始",
-      "Quick start"
-    ],
-    "summary": [
-      "先确认版本，再选轨、选声音和保存。",
-      "Check the version, choose a track and sound, then save."
-    ],
-    "keywords": "JIANT 新手 开始 first sound ALGORITHM PRESETS",
-    "sources": [
-      "readme",
-      "editions",
-      "manual"
-    ],
-    "sections": [
-      {
-        "id": "before-start",
-        "zh": {
-          "title": "先确认版本",
-          "body": "<ul><li>本教程核对 JIANT main 提交 c6e7aa1 的 README 与源码。main 包含 0.9.18 开发线；公开安装器使用单独的 0.9.9-par 系列，功能不完全相同。</li><li>安装器默认 SAMPLE par13b，其次 ADDITIVE par10 和 STANDARD par12（stable）。先在设备 ABOUT 与安装器确认实际版本。</li><li>调低 MASTER，先备份已有作品。此手册不会执行刷机。</li></ul>"
-        },
-        "en": {
-          "title": "Check your version",
-          "body": "<ul><li>This guide follows README and source at JIANT main commit c6e7aa1. Main contains the 0.9.18 development line; public installers use separately pinned 0.9.9-par revisions with different features.</li><li>The public installer defaults to SAMPLE par13b, followed by ADDITIVE par10 and STANDARD par12 (stable). Check ABOUT on the device and the installer selection first.</li><li>Start with MASTER low and back up existing music. This manual does not flash firmware.</li></ul>"
-        }
-      },
-      {
-        "id": "first-sound",
-        "zh": {
-          "title": "选轨并弹奏",
-          "body": "<ul><li>HOME 回主画面，ALGORITHM 选当前轨，PRESETS 浏览音色。默认 TRACKS 4 时只能选前四轨，TRACKS 6 才启用 T5、T6。</li><li>弹琴键并慢慢提高音量；按 EDIT 打开引擎参数，KNOB 1–4 对应屏幕四列。</li><li>先学会保存，再尝试随机化和 GEN；这些操作可能改变当前作品。</li></ul>"
-        },
-        "en": {
-          "title": "Play a sound",
-          "body": "<ul><li>Press HOME, choose a track with ALGORITHM and a sound with PRESETS. TRACKS 4 exposes four tracks; enable TRACKS 6 for T5 and T6.</li><li>Play keys and raise the volume gradually. EDIT opens engine parameters; KNOB 1–4 match the four screen columns.</li><li>Learn saving before trying dice or GEN, which can change the working music.</li></ul>"
-        }
-      }
-    ]
-  },
-  {
-    "id": "controls",
-    "group": [
-      "入门",
-      "Getting started"
-    ],
-    "title": [
-      "导航与快捷层",
-      "Navigation and layers"
-    ],
-    "summary": [
-      "区分按钮、SELECT 翻页与按住的快捷层。",
-      "Distinguish section buttons, SELECT navigation and held layers."
-    ],
-    "keywords": "导航 按键 SELECT SEL SCL HOME navigation layers",
-    "sources": [
-      "readme",
-      "editions",
-      "manual"
-    ],
-    "sections": [
-      {
-        "id": "gestures",
-        "zh": {
-          "title": "六条导航规则",
-          "body": "<ul><li>SELECT 在当前组的页面链逐页移动，到两端停止。功能键从外部回到上次页面，在组内跳到下一模块。</li><li>PRESETS 选音色；SEQ 内选 pattern；GEN 内选风格。ALGORITHM 始终选轨，KNOB 1 通常选当前对象。</li><li>按住功能键进入快捷层，松开返回。HOME + SELECT 打开 GEN；EDIT / SEQ / LFO / FX + SELECT 触发各自随机化，GLO + SELECT 调速度。</li><li>机身音阶键在本手册写作 SEL；上游称 SCL，屏幕 SCL 名称保持原样。SELECT 是另一个旋钮。</li></ul>"
-        },
-        "en": {
-          "title": "Six navigation rules",
-          "body": "<ul><li>SELECT walks the current section chain and stops at its ends. A section button returns to its last page from elsewhere, or jumps to its next group from inside.</li><li>PRESETS chooses sounds, patterns in SEQ and genres in GEN. ALGORITHM always selects a track; KNOB 1 usually selects the object being edited.</li><li>Hold a button for its layer; release to return. HOME + SELECT opens GEN; EDIT / SEQ / LFO / FX + SELECT rolls their dice; GLO + SELECT sets tempo.</li><li>This guide calls the physical scale key SEL. Upstream calls it SCL; literal screen SCL labels stay unchanged. SELECT is a separate knob.</li></ul>"
-        }
-      },
-      {
-        "id": "menu",
-        "zh": {
-          "title": "菜单与负载",
-          "body": "<ul><li>按住 HOME 约 0.7 秒打开菜单。0.9.18 开发线的菜单分 SCREEN、AUDIO、MIDI、USB、SYSTEM 五组；SELECT 翻页，ALGORITHM 换组，HOME 关闭。</li><li>五格负载表反映音频计算负载。TRACKS 4 可节省资源；LOAD 的 FULL / LITE / ECO 逐级简化重效果，工程参数保留。</li><li>旧手册的菜单路径对应 0.6.30，不能当作所有安装器版本的菜单表。</li></ul>"
-        },
-        "en": {
-          "title": "Menu and load",
-          "body": "<ul><li>Hold HOME about 0.7 s for the menu. In the 0.9.18 development line its tabs are SCREEN, AUDIO, MIDI, USB and SYSTEM; SELECT walks pages, ALGORITHM changes tabs, HOME closes it.</li><li>The five-bar meter shows audio load. TRACKS 4 saves resources; LOAD FULL / LITE / ECO progressively simplifies heavy processing while retaining project settings.</li><li>The old manual describes 0.6.30 menus and is not a menu map for every installer version.</li></ul>"
-        }
-      }
-    ]
-  },
-  {
-    "id": "sound-design",
-    "group": [
-      "声音",
-      "Sound"
-    ],
-    "title": [
-      "引擎、调制与宏",
-      "Engines, modulation and macros"
-    ],
-    "summary": [
-      "按安装器分支选择声音，不混用引擎列表。",
-      "Choose engines for the installed edition."
-    ],
-    "keywords": "声音 引擎 STRING ADD SAMPLE DRUM-X ANIMAL VOICE macros M1 M4 FM6",
-    "sources": [
-      "readme",
-      "editions",
-      "manual"
-    ],
-    "sections": [
-      {
-        "id": "engines",
-        "zh": {
-          "title": "各分支的引擎",
-          "body": "<ul><li>STANDARD par12 有 DRUM（DRUM-X）、VOICE、ANIMAL、LOFI、ANALOG、FM6、PHASE、WHEEL、NOISE、STRING 十种引擎。</li><li>ADDITIVE par10 保留 ADD；SAMPLE par13b 用 SAMPLE 替换 ADD。它们是不同修订，不是功能完全相同的两种构建。</li><li>EDIT 调声音；ENV / LFO 的 DEST 页面分配调制。FM6 使用独立的运算器与包络编辑，不照搬官方固件教程。</li></ul>"
-        },
-        "en": {
-          "title": "Edition-specific engines",
-          "body": "<ul><li>STANDARD par12 has ten engines: DRUM (DRUM-X), VOICE, ANIMAL, LOFI, ANALOG, FM6, PHASE, WHEEL, NOISE and STRING.</li><li>ADDITIVE par10 retains ADD; SAMPLE par13b replaces ADD with SAMPLE. These are different revisions, not otherwise identical builds.</li><li>EDIT changes the sound; ENV / LFO DEST pages assign modulation. FM6 has operator and envelope editing; stock-firmware instructions do not apply.</li></ul>"
-        }
-      },
-      {
-        "id": "macros",
-        "zh": {
-          "title": "四个演奏宏",
-          "body": "<ul><li>按住 LFO 后四旋钮控制 M1–M4；松开后宏层保持，再按 LFO 退出。</li><li>宏层中 F3 为正在演奏的轨随机分配路由，G3 清除路由。需要精确设置时到 LFO → MOD，以 M1–M4 为 SRC。</li><li>EDIT + SELECT 随机变化当前声音，OCT+ 保留、OCT− 取消；GLO + G4 撤销最近一次大修改，再按可重做。</li></ul>"
-        },
-        "en": {
-          "title": "Four performance macros",
-          "body": "<ul><li>Hold LFO for M1–M4 on the four knobs. The macro layer stays latched on release; press LFO again to leave.</li><li>With macros open, F3 rolls routes on playing tracks and G3 clears routes. Assign them explicitly in LFO → MOD using SRC M1–M4.</li><li>EDIT + SELECT rolls a sound variation; OCT+ keeps it, OCT− cancels. GLO + G4 undoes the last big change; repeat to redo.</li></ul>"
-        }
-      }
-    ]
-  },
-  {
-    "id": "drums",
-    "group": [
-      "声音",
-      "Sound"
-    ],
-    "title": [
-      "DRUM-X 鼓机",
-      "DRUM-X drums"
-    ],
-    "summary": [
-      "从鼓组 MORPH 到单声编辑与演奏静音。",
-      "Morph kits, edit sounds and perform mutes."
-    ],
-    "keywords": "DRUM-X 鼓 MORPH kit mute X-MOD",
-    "sources": [
-      "readme",
-      "editions",
-      "manual"
-    ],
-    "sections": [
-      {
-        "id": "kit",
-        "zh": {
-          "title": "鼓组与单声",
-          "body": "<ul><li>选 DRUM 轨，KNOB 1 MORPH 在鼓组 A、B 两侧之间变化。EDIT → SOUND、SOUND 2、SOUND 3 编辑 BD、SD、CP、CH、OH、TM、RS、CB。</li><li>FOLD 改击打波形，FM ENV 改起音。EDIT → X-MOD 用 RATE、DEPTH、SHAPE、RAND 自动变化 MORPH；INIT 会关闭它。</li></ul>"
-        },
-        "en": {
-          "title": "Kit and sound editing",
-          "body": "<ul><li>On a DRUM track, KNOB 1 MORPH blends kit sides A and B. EDIT → SOUND, SOUND 2 and SOUND 3 edit BD, SD, CP, CH, OH, TM, RS and CB.</li><li>FOLD shapes the hit and FM ENV changes its attack. EDIT → X-MOD modulates MORPH with RATE, DEPTH, SHAPE and RAND; INIT disables it.</li></ul>"
-        }
-      },
-      {
-        "id": "performance",
-        "zh": {
-          "title": "演奏与静音",
-          "body": "<ul><li>DRUM 轨 OCT +1、+2、+3 为 ×2、×4、×8 连击；−1、−2、−3 为 SHORT、GHOST、FLAM。</li><li>按住 EDIT + 前八个黑键分别静音八种鼓声。GLO + 黑键 7–10 按 KICK、SNARE、HAT、PERC 分组静音。</li><li>不要套用 SLOOP 的第 4 轨十六路鼓声映射；JIANT 的鼓机和键位属于自己的引擎。</li></ul>"
-        },
-        "en": {
-          "title": "Performance and mutes",
-          "body": "<ul><li>On DRUM, octave +1, +2 and +3 give ×2, ×4 and ×8 ratchets; −1, −2 and −3 give SHORT, GHOST and FLAM.</li><li>Hold EDIT with black keys 1–8 to mute individual sounds; GLO with black keys 7–10 mutes KICK, SNARE, HAT and PERC groups.</li><li>Do not copy SLOOP track-4 sixteen-sound mappings: JIANT uses its own drum engine and controls.</li></ul>"
-        }
-      }
-    ]
-  },
-  {
-    "id": "effects",
-    "group": [
-      "声音",
-      "Sound"
-    ],
-    "title": [
-      "效果与现场演奏",
-      "Effects and performance"
-    ],
-    "summary": [
-      "区分效果页面和按住 FX 的现场效果。",
-      "Use effect pages and the held-FX performance layer."
-    ],
-    "keywords": "FX TAPE EQ PUNCH DUCK REVERB GLITCH effects performance",
-    "sources": [
-      "readme",
-      "editions",
-      "manual"
-    ],
-    "sections": [
-      {
-        "id": "pages",
-        "zh": {
-          "title": "效果页面",
-          "body": "<ul><li>FX 页面提供单轨 DIST、AUTOPAN，和延迟、混响、合唱、MASTER 等处理；SELECT 沿页面链移动。</li><li>MASTER 的 CLIP、PUNCH、DUCK 分别改变饱和、鼓的密度和底鼓驱动的起伏。</li><li>par9 起的更新说明包含 TAPE 与四段 EQ；不要把这些当作旧 0.6.30 手册已有功能。</li></ul>"
-        },
-        "en": {
-          "title": "Effect pages",
-          "body": "<ul><li>FX pages include track DIST and AUTOPAN, delay, reverb, chorus and MASTER processing. SELECT walks their chain.</li><li>MASTER CLIP adds saturation, PUNCH changes drum density and DUCK adds kick-driven pumping.</li><li>The par9 update notes include TAPE and four-band EQ; these are outside the old 0.6.30 manual.</li></ul>"
-        }
-      },
-      {
-        "id": "punch",
-        "zh": {
-          "title": "临时效果与自动化",
-          "body": "<ul><li>按住 FX 后琴键成为效果控制，松开效果键停止。部分音符效果与扫频可在播放且 REC 待命时写入片段效果轨。</li><li>FX + G5 擦除效果自动化；播放中只擦播放头经过处，停止时可清整条。REPEAT、静音与锁定效果不按同一方式录入。</li><li>GLO 黑键 1–6 切轨静音；F3–D4 按住独奏 T1–T6；E4 取消所有静音。</li></ul>"
-        },
-        "en": {
-          "title": "Punch-ins and automation",
-          "body": "<ul><li>Hold FX to use keys as effects; release their keys to end them. Selected note effects and sweeps can record into the section lane during playback with REC armed.</li><li>FX + G5 erases the lane under the playhead, or the whole lane while stopped. REPEAT, mutes and latched effects do not record in the same way.</li><li>GLO with black keys 1–6 toggles track mutes; hold F3–D4 for T1–T6 solos; E4 unmutes all.</li></ul>"
-        }
-      }
-    ]
-  },
-  {
-    "id": "sequencing",
-    "group": [
-      "编曲",
-      "Sequencing"
-    ],
-    "title": [
-      "录音、音序与生成",
-      "Recording, sequencing and generation"
-    ],
-    "summary": [
-      "先录音，再尝试非破坏演奏与生成器。",
-      "Record parts, then explore performance and generation."
-    ],
-    "keywords": "REC SEQ GEN seq2 MUTATE PLAYHEADS STRETCH COMP AUTO generator recording",
-    "sources": [
-      "readme",
-      "editions",
-      "manual"
-    ],
-    "sections": [
-      {
-        "id": "record",
-        "zh": {
-          "title": "实时与步进",
-          "body": "<ul><li>REC 为当前轨待命，PLAY 控制播放；运行中转参数旋钮可录自动化。短按 SEQ 查看步骤与钢琴卷帘。</li><li>当前 README 的 par 系列使用 seq2，共享钢琴卷帘和 STEP、LENGTH/TRACK、MUTATE、PLAYHEADS、STRETCH、COMP、AUTO 页面；早期手册的布局不能逐页套用。</li><li>先备份再清理：按住 REC 再按某功能键清该部分自动化；SEQ + REC 询问 CLEAR ALL SEQUENCES，OCT+ 才确认。不要与反向按键顺序混淆。</li></ul>"
-        },
-        "en": {
-          "title": "Recording and steps",
-          "body": "<ul><li>REC arms the selected track and PLAY controls transport. Turning parameter knobs during playback can record automation. Tap SEQ for steps and the piano roll.</li><li>The current README describes par seq2 with a shared piano roll and STEP, LENGTH/TRACK, MUTATE, PLAYHEADS, STRETCH, COMP and AUTO pages. Early manual layouts do not map page for page.</li><li>Back up before clearing: hold REC then a section button to clear that section of automation. SEQ + REC asks CLEAR ALL SEQUENCES; OCT+ confirms. Reversing the button order is different.</li></ul>"
-        }
-      },
-      {
-        "id": "generator",
-        "zh": {
-          "title": "GEN 与撤销",
-          "body": "<ul><li>HOME + SELECT 打开 GEN，选择风格后按 OCT+ 生成；PRESETS 在 GEN 选风格，不换声音。</li><li>生成可能改变引擎、音序、调性、速度和效果。先存入片段，保留原作品；GLO + G4 撤销。</li><li>main 的 0.9.18 新增功能不能仅凭版本号当作已进入每个 par 构建；使用 README 的分支说明核对。</li></ul>"
-        },
-        "en": {
-          "title": "GEN and undo",
-          "body": "<ul><li>HOME + SELECT opens GEN. Choose a genre and press OCT+ to generate; PRESETS chooses genres here, not sounds.</li><li>Generation can replace engines, patterns, harmony, tempo and effects. Save a section first; GLO + G4 undoes the change.</li><li>Do not assume every 0.9.18 feature exists in every par build; use the branch notes in README.</li></ul>"
-        }
-      }
-    ]
-  },
-  {
-    "id": "saving",
-    "group": [
-      "保存与连接",
-      "Saving and connections"
-    ],
-    "title": [
-      "片段、歌曲与备份",
-      "Sections, songs and backup"
-    ],
-    "summary": [
-      "区分音色、A–D 片段与八个工程。",
-      "Distinguish sounds, A–D sections and eight projects."
-    ],
-    "keywords": "SAVE USER SECTIONS PROJECTS ARRANGE backup autosave scene 保存 歌曲 工程",
-    "sources": [
-      "readme",
-      "editions",
-      "manual"
-    ],
-    "sections": [
-      {
-        "id": "save-project",
-        "zh": {
-          "title": "保存与载入",
-          "body": "<ul><li>SAVE → USER 保存音色（32 槽）；SECTIONS 保存当前工程的 A–D；PROJECTS 选择 1–8 工程和其中片段。按屏幕提示用 OCT+ 确认。</li><li>从其他组按 SAVE，USER 与 SECTIONS 会准备保存操作；SAVE、OCT+、OCT+ 按命名与确认提示完成。SAVE + C5 打开命名。</li><li>按住 SAVE 转 KNOB 1 选工程，停止状态松开时会载入该工程 A，替换工作音乐且没有 UNDO。不要把选工程当作选保存槽。</li><li>上游说明自动保存在停止后最后修改约 10 秒、每分钟最多一次；关机不会自动保存。重要作品手动保存，关机前停止并等待。</li></ul>"
-        },
-        "en": {
-          "title": "Save and load",
-          "body": "<ul><li>SAVE → USER stores sounds (32 slots); SECTIONS stores A–D in the current project; PROJECTS selects projects 1–8 and their sections. Follow OCT+ confirmation prompts.</li><li>SAVE from another section arms saving on USER and SECTIONS; SAVE, OCT+, OCT+ follows naming and confirmation. SAVE + C5 opens naming.</li><li>Hold SAVE and turn KNOB 1 to choose a project. Releasing while stopped loads its section A, replacing the working music without UNDO. This is not just choosing a save destination.</li><li>Upstream describes autosave after about 10 seconds since the last stopped edit, at most once a minute. Power-off does not save. Save important work manually, then stop and wait before switching off.</li></ul>"
-        }
-      },
-      {
-        "id": "arrange",
-        "zh": {
-          "title": "A–D 与歌曲",
-          "body": "<ul><li>按住 SAVE：F3–B3 演奏 A–D，播放中下一小节切换；C4–F4 保存至 A–D。D5 切 LOOP / SONG，E5 为 SONG REC。</li><li>SAVE → ARRANGE 最多 16 行，每行选片段和小节数；KNOB 4 给行保存 scene（静音、宏、效果），END 可设一次、重复或循环。</li><li>通过上游网页编辑器导出备份。切换固件前保留独立文件，不假定不同固件的工程可互读。SAMPLE 音频另行备份原始 WAV。</li></ul>"
-        },
-        "en": {
-          "title": "Arrange a song",
-          "body": "<ul><li>Hold SAVE: F3–B3 launch A–D, queued to the next bar while playing; C4–F4 store A–D. D5 toggles LOOP / SONG; E5 is SONG REC.</li><li>SAVE → ARRANGE supports up to 16 rows with section and bar count. KNOB 4 stores a scene (mutes, macros, effects); END selects once, repeats or a loop.</li><li>Export a backup through the upstream web editor. Keep separate files before changing firmware; do not assume cross-firmware project compatibility. Keep original WAVs separately for SAMPLE.</li></ul>"
-        }
-      }
-    ]
-  },
-  {
-    "id": "samples",
-    "group": [
-      "保存与连接",
-      "Saving and connections"
-    ],
-    "title": [
-      "SAMPLE 分支与采样",
-      "SAMPLE edition and samples"
-    ],
-    "summary": [
-      "仅适用于 SAMPLE par13b，安装不会自动写入采样库。",
-      "For SAMPLE par13b; installation does not populate its bank."
-    ],
-    "keywords": "SAMPLE par13b ADD par10 par12 WAV ADPCM KIT KEYS 6144 采样",
-    "sources": [
-      "readme",
-      "editions",
-      "manual"
-    ],
-    "sections": [
-      {
-        "id": "load",
-        "zh": {
-          "title": "加载采样库",
-          "body": "<ul><li>仅 SAMPLE par13b 支持此采样流程，稳定 par12 不含 SAMPLE；刷新编辑器不能给旧固件增加引擎。</li><li>编辑器 Sound → Load factory samples 先在浏览器准备采样，检查列表后 Send to the device 会替换整个设备采样库。</li><li>设备选 SAMPLE → KIT KEYS，出厂十二声分布于 C4–B4。也可导入自己的 WAV。</li></ul>"
-        },
-        "en": {
-          "title": "Load a sample bank",
-          "body": "<ul><li>This workflow requires SAMPLE par13b. Stable par12 has no SAMPLE; refreshing the editor cannot add the engine to older firmware.</li><li>Editor Sound → Load factory samples stages a bank in the browser. Review it before Send to the device, which replaces the entire device sample bank.</li><li>Choose SAMPLE → KIT KEYS on a track; the twelve factory sounds occupy C4–B4. You can also import your own WAVs.</li></ul>"
-        }
-      },
-      {
-        "id": "limits",
-        "zh": {
-          "title": "容量与版本切换",
-          "body": "<ul><li>最多 15 个单声道采样，共享包含头部的 6144 字节 IMA ADPCM 库，适合短小低保真声音。出厂库为 5406 字节，使用 2、4、8 kHz。</li><li>安装器不会自动装出厂采样；工程备份不包含采样音频，必须保留原始 WAV。</li><li>par10 的引擎槽 13 是 ADD，par13b 是 SAMPLE，声音不会自动转换；切换前备份。网页模拟器采样库只影响浏览器，不写入连接的 FM-1。</li></ul>"
-        },
-        "en": {
-          "title": "Capacity and edition changes",
-          "body": "<ul><li>Up to 15 mono samples share a 6144-byte IMA ADPCM bank including headers. This is short lo-fi storage. The factory bank uses 5406 bytes at 2, 4 and 8 kHz.</li><li>The installer does not load factory samples automatically. Project backups exclude sample audio; keep original WAVs.</li><li>Engine slot 13 is ADD in par10 and SAMPLE in par13b, with no sound conversion. Back up before switching. Emulator banks affect only the browser, not an attached FM-1.</li></ul>"
-        }
-      }
-    ]
-  },
-  {
-    "id": "shortcuts",
-    "group": [
-      "查阅",
-      "Reference"
-    ],
-    "title": [
-      "按键速查",
-      "Control reference"
-    ],
-    "summary": [
-      "JIANT 的组合键独立于 Felucca 和 SLOOP。",
-      "JIANT combinations differ from Felucca and SLOOP."
-    ],
-    "keywords": "快捷 按键 shortcuts HOME SELECT SAVE REC GLO UNDO",
-    "sources": [
-      "readme",
-      "editions",
-      "manual"
-    ],
-    "sections": [
-      {
-        "id": "buttons",
-        "zh": {
-          "title": "常用按键",
-          "body": "<ul><li>HOME 返回主画面，按住打开菜单；PLAY 播放 / 停止；REC 当前轨录音待命。</li><li>ALGORITHM 选轨；PRESETS 选声音（SEQ 为 pattern，GEN 为风格）；SELECT 翻页。</li><li>HOME + SELECT：GEN；EDIT + SELECT：声音随机化；GLO + SELECT：速度；GLO + G4：撤销 / 重做。</li></ul>"
-        },
-        "en": {
-          "title": "Common controls",
-          "body": "<ul><li>HOME returns home; hold for menu. PLAY starts / stops; REC arms the selected track.</li><li>ALGORITHM selects a track; PRESETS chooses sounds (patterns in SEQ, genres in GEN); SELECT walks pages.</li><li>HOME + SELECT: GEN; EDIT + SELECT: sound dice; GLO + SELECT: tempo; GLO + G4: undo / redo.</li></ul>"
-        }
-      },
-      {
-        "id": "saving",
-        "zh": {
-          "title": "保存与清理",
-          "body": "<ul><li>SAVE + C5 命名；SAVE + OCT+ 保存当前片段，SAVE + OCT− 重新载入。留意屏幕确认和当前页面。</li><li>REC 先按住再按功能键：清该组自动化；SEQ + REC：请求清全部音序，OCT+ 确认。</li><li>LFO 宏层松开后保持，再按 LFO 退出；这不等同于 SLOOP 的 HOME 锁层。</li></ul>"
-        },
-        "en": {
-          "title": "Saving and clearing",
-          "body": "<ul><li>SAVE + C5 names; SAVE + OCT+ stores the current section and SAVE + OCT− recalls it. Check the current page and prompts.</li><li>Hold REC before a section button to clear its automation. SEQ + REC asks to clear all sequences; OCT+ confirms.</li><li>The LFO macro layer stays latched on release; press LFO again to leave. This differs from SLOOP HOME layer locking.</li></ul>"
-        }
-      }
-    ]
-  },
-  {
-    "id": "sources",
-    "group": [
-      "查阅",
-      "Reference"
-    ],
-    "title": [
-      "资料、版本与安装",
-      "Sources, versions and installation"
-    ],
-    "summary": [
-      "注明 main、公开安装器及旧手册的区别。",
-      "Separate main, public installer revisions and the old manual."
-    ],
-    "keywords": "JIANT 来源 版本 main par13b par10 par12 0.9.18 0.6.30 firmware install",
-    "sources": [
-      "readme",
-      "editions",
-      "manual",
-      "installer",
-      "editor",
-      "emulator",
-      "interactive"
-    ],
-    "sections": [
-      {
-        "id": "version",
-        "zh": {
-          "title": "资料适用范围",
-          "body": "<ul><li>核对日期 2026-10-28，main 快照 c6e7aa189525043806e6b3052dd1f8b3c39c3e33。主要依据 README 的 Current versions、导航、操作和保存章节，以及 EDITIONS.json。未发现发布 tag。</li><li>docs/MANUAL.md 自称 v0.6.30，只作历史补充。main 含 0.9.18 开发线，安装器的 par13b / par10 / par12 单独固定，不把开发功能一概标成稳定版。</li><li>本教程独立编写、非官方；未连接硬件、未刷机，不代表所有分支的硬件操作已验证。</li></ul>"
-        },
-        "en": {
-          "title": "Evidence and scope",
-          "body": "<ul><li>Checked 2026-10-28 at main snapshot c6e7aa189525043806e6b3052dd1f8b3c39c3e33. Primary evidence: README Current versions, navigation, controls and saving, plus EDITIONS.json. No release tags were found.</li><li>docs/MANUAL.md identifies v0.6.30 and is historical supplementary material. Main contains the 0.9.18 development line; installer par13b / par10 / par12 revisions are pinned separately. Development features are not all stable features.</li><li>This is an independently written unofficial guide. No hardware was connected or flashed; branch-specific hardware behaviour has not been tested.</li></ul>"
-        }
-      },
-      {
-        "id": "install",
-        "zh": {
-          "title": "安装与上游工具",
-          "body": "<ul><li>通过下方上游安装器操作，使用 Chrome / Edge、USB 数据线和 MIDI 权限。先导出备份，核对目标版本与安装器对当前固件的要求，不直接覆盖未知固件。</li><li>旧手册要求从其他自定义固件先返回官方 V15；以当前安装器检查为准。保留原始 WAV 和旧工程，更新期间不要拔线。</li><li>模拟器、交互手册、安装器与编辑器随 main 更新，其页面内容可能新于本教程固定快照。</li></ul><ul><li><a href=\"https://github.com/juanjiant-bit/JIANT/blob/c6e7aa189525043806e6b3052dd1f8b3c39c3e33/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">JIANT README (main snapshot)</a></li><li><a href=\"https://github.com/juanjiant-bit/JIANT/blob/c6e7aa189525043806e6b3052dd1f8b3c39c3e33/web/EDITIONS.json\" target=\"_blank\" rel=\"noopener noreferrer\">Installer editions</a></li><li><a href=\"https://github.com/juanjiant-bit/JIANT/blob/c6e7aa189525043806e6b3052dd1f8b3c39c3e33/docs/MANUAL.md\" target=\"_blank\" rel=\"noopener noreferrer\">Historical manual (0.6.30)</a></li><li><a href=\"https://juanjiant-bit.github.io/JIANT/webapp/installer/\" target=\"_blank\" rel=\"noopener noreferrer\">JIANT installer</a></li><li><a href=\"https://juanjiant-bit.github.io/JIANT/webapp/editor/\" target=\"_blank\" rel=\"noopener noreferrer\">JIANT editor</a></li><li><a href=\"https://juanjiant-bit.github.io/JIANT/emu/\" target=\"_blank\" rel=\"noopener noreferrer\">JIANT emulator</a></li><li><a href=\"https://juanjiant-bit.github.io/JIANT/manual/\" target=\"_blank\" rel=\"noopener noreferrer\">JIANT interactive</a></li></ul>"
-        },
-        "en": {
-          "title": "Installation and upstream tools",
-          "body": "<ul><li>Use the upstream installer below with Chrome / Edge, a USB data cable and MIDI permission. Export a backup and check the target revision and installer requirements for the current firmware before writing.</li><li>The old manual requires returning other custom firmware to official V15 first; follow the current installer checks. Keep original WAVs and old projects, and do not unplug while writing.</li><li>The emulator, interactive manual, installer and editor update with main and can differ from this pinned snapshot.</li></ul><ul><li><a href=\"https://github.com/juanjiant-bit/JIANT/blob/c6e7aa189525043806e6b3052dd1f8b3c39c3e33/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">JIANT README (main snapshot)</a></li><li><a href=\"https://github.com/juanjiant-bit/JIANT/blob/c6e7aa189525043806e6b3052dd1f8b3c39c3e33/web/EDITIONS.json\" target=\"_blank\" rel=\"noopener noreferrer\">Installer editions</a></li><li><a href=\"https://github.com/juanjiant-bit/JIANT/blob/c6e7aa189525043806e6b3052dd1f8b3c39c3e33/docs/MANUAL.md\" target=\"_blank\" rel=\"noopener noreferrer\">Historical manual (0.6.30)</a></li><li><a href=\"https://juanjiant-bit.github.io/JIANT/webapp/installer/\" target=\"_blank\" rel=\"noopener noreferrer\">JIANT installer</a></li><li><a href=\"https://juanjiant-bit.github.io/JIANT/webapp/editor/\" target=\"_blank\" rel=\"noopener noreferrer\">JIANT editor</a></li><li><a href=\"https://juanjiant-bit.github.io/JIANT/emu/\" target=\"_blank\" rel=\"noopener noreferrer\">JIANT emulator</a></li><li><a href=\"https://juanjiant-bit.github.io/JIANT/manual/\" target=\"_blank\" rel=\"noopener noreferrer\">JIANT interactive</a></li></ul>"
-        }
-      }
-    ]
-  }
-];
-  const sources = {
-  "readme": {
-    "title": "JIANT README (main snapshot)",
-    "url": "https://github.com/juanjiant-bit/JIANT/blob/c6e7aa189525043806e6b3052dd1f8b3c39c3e33/README.md"
-  },
-  "editions": {
-    "title": "Installer editions",
-    "url": "https://github.com/juanjiant-bit/JIANT/blob/c6e7aa189525043806e6b3052dd1f8b3c39c3e33/web/EDITIONS.json"
-  },
-  "manual": {
-    "title": "Historical manual (0.6.30)",
-    "url": "https://github.com/juanjiant-bit/JIANT/blob/c6e7aa189525043806e6b3052dd1f8b3c39c3e33/docs/MANUAL.md"
-  },
-  "installer": {
-    "title": "JIANT installer",
-    "url": "https://juanjiant-bit.github.io/JIANT/webapp/installer/"
-  },
-  "editor": {
-    "title": "JIANT editor",
-    "url": "https://juanjiant-bit.github.io/JIANT/webapp/editor/"
-  },
-  "emulator": {
-    "title": "JIANT emulator",
-    "url": "https://juanjiant-bit.github.io/JIANT/emu/"
-  },
-  "interactive": {
-    "title": "JIANT interactive",
-    "url": "https://juanjiant-bit.github.io/JIANT/manual/"
-  }
-};
-  const locales = {};
-  for (const [language, position] of [['zh', 0], ['en', 1]]) {
-    const pages = chapters.map((chapter) => ({ ...chapter, group: chapter.group[position], title: chapter.title[position], summary: chapter.summary[position], sections: chapter.sections.map((section) => ({ id: section.id, ...section[language] })) }));
-    const sourceTitles = language === 'zh' ? { readme: 'JIANT README（固定快照）', editions: '安装器分支', manual: '历史手册（0.6.30）', installer: 'JIANT 安装器', editor: 'JIANT 编辑器', emulator: 'JIANT 模拟器', interactive: 'JIANT 交互手册' } : {};
-    const localizedSources = Object.fromEntries(Object.entries(sources).map(([id, source]) => [id, { ...source, title: sourceTitles[id] || source.title }]));
-    locales[language] = Object.freeze({ pages, sources: localizedSources, version: 'main c6e7aa1', checkedAt: '2026-10-28' });
-  }
-  window.FM1JiantLocales = Object.freeze(locales);
+  const p = (x) => `<p>${x}</p>`;
+  const ul = (...xs) => `<ul>${xs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  const ol = (...xs) => `<ol class="steps">${xs.map((x) => `<li>${x}</li>`).join('')}</ol>`;
+  const note = (x) => `<aside class="callout"><p>${x}</p></aside>`;
+  const c = (x) => `<code>${x}</code>`;
+  const k = (x) => `<kbd>${x}</kbd>`;
+  const ext = (url, text) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+  const link = (id, text, section = '') => `<a href="#/jiant/${id}${section ? `/${section}` : ''}">${text}</a>`;
+  const table = (head, rows) => `<div class="table-scroll" tabindex="0" role="region" aria-label="${head.join(' / ')}"><table><thead><tr>${head.map((x) => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const s = (id, zt, zb, et, eb) => ({ id, zh: { title: zt, body: zb }, en: { title: et, body: eb } });
+  const repo = 'https://github.com/juanjiant-bit/JIANT';
+  const sha = '4c47c8247a5f2cfdbe05e9b6643312288d59fbdd';
+  const pinned = (path) => `${repo}/blob/${sha}/${path}`;
+  const manual = `${repo}/blob/${sha}/docs/MANUAL.md`;
+  const firstSteps = `${repo}/blob/${sha}/docs/FIRST-STEPS.md`;
+  const studio = 'https://juanjiant-bit.github.io/JIANT/studio/';
+  const installer = 'https://juanjiant-bit.github.io/JIANT/webapp/installer/';
+  const refs = {
+    readme: ['JIANT v10.8.78 项目说明', 'JIANT v10.8.78 project guide', pinned('README.md')],
+    manual: ['JIANT 完整英文手册', 'Complete JIANT manual', manual],
+    first: ['JIANT 入门练习', 'JIANT first steps', firstSteps],
+    changelog: ['JIANT 版本记录', 'JIANT changelog', pinned('CHANGELOG.md')],
+    source: ['JIANT 源码', 'JIANT source code', `${repo}/tree/${sha}/firmware/src`],
+    installer: ['JIANT 网页安装器', 'JIANT web installer', installer],
+    studio: ['JIANT Studio', 'JIANT Studio', studio],
+    midi: ['JIANT MIDI 指南', 'JIANT MIDI guide', pinned('docs/MIDI.md')],
+  };
+  const pages = [];
+  const add = (id, group, title, summary, keywords, sourceKeys, sections) => pages.push({
+    id, group, title, summary, keywords,
+    sources: sourceKeys,
+    sections,
+  });
+  const zhLink = (id, title) => link(id, title);
+  const enLink = (id, title) => link(id, title);
+
+  add('quick-start', ['入门', 'Getting started'], ['快速开始', 'Quick start'], ['设置轨道、录制节奏，并保存工程。', 'Set up tracks, record a beat and save a project.'], 'JIANT 快速开始 录音 鼓 轨道 REC PLAY first steps', ['readme', 'first', 'manual'], [
+    s('prepare', '开始前', ul('确认设备为 M-VAVE FM-1，并在 MENU → ABOUT 查看版本。本文以公开版 V10.8.78 为基线。', '先备份工程。V10.8.78 最多保留 6 首歌；旧版本的第 7、8 首不再打开。旧工程和预设可能需要用 JIANT Studio 转换。', `连接耳机或扬声器，先将 MASTER 调低，再逐步增加音量。入门练习见${ext(firstSteps, 'JIANT 入门练习')}。`), 'Before you start', ul('Use an M-VAVE FM-1 and check MENU → ABOUT. This guide follows public V10.8.78.', 'Back up projects first. V10.8.78 keeps six songs; songs 7 and 8 from older versions no longer open. Some older projects need conversion in JIANT Studio.', 'Connect headphones or speakers, start with MASTER low, then raise it gradually. See the ' + ext(firstSteps, 'first-steps guide') + '.')),
+    s('first-beat', '录制第一段节奏', ol('按 HOME 返回主画面。默认轨道 1 为 DRUM-X；用 ALGORITHM 选轨，用 PRESETS 选择鼓组。', '按 SEQ，用 SELECT 进入 PATTERN；设定步数和分拍。64 步内可用 PRESETS 移动当前步，较长序列按屏幕提示继续移动窗口。', '按 HOME 回到主画面，按 REC 开始录制。按提示等待预备拍，然后按键演奏；再次按 REC 结束。', '按 PLAY 播放或停止。REC 负责录制，PLAY 负责传输控制，二者相互独立。'), 'Record a first beat', ol('Press HOME for the main screen. Track 1 is DRUM-X by default. Select a track with ALGORITHM and a kit with PRESETS.', 'Press SEQ and use SELECT to reach PATTERN. Set the length and division. For sequences longer than 16 steps, follow the screen hint and move the step window with PRESETS.', 'Return HOME and press REC to record. Follow the count-in, then play the keys. Press REC again to finish.', 'Use PLAY to start or stop transport. REC controls recording; PLAY controls transport. They work independently.')),
+    s('save-first', '保存当前工程', ol('短按 SAVE，选择 PROJECTS。', 'KNOB 1 选目标槽；KNOB 4 选择 SAVE，再按 OCT+ 执行。按屏幕提示命名并确认。', '已有内容的目标槽会先显示覆盖确认；OCT+ 确认，OCT− 取消。覆盖前可用 GLO + G4 撤销当前会话中的操作。', '另用 JIANT Studio 或安装器导出完整备份。设备上的工程槽与电脑备份用途不同。') + p(`继续阅读${zhLink('saving', '保存与恢复')}。`), 'Save a project', ol('Tap SAVE and choose PROJECTS.', 'Choose a slot with KNOB 1, set KNOB 4 to SAVE, then press OCT+ to proceed. Name the project and confirm as prompted.', 'A used slot asks before overwrite. OCT+ confirms; OCT− cancels. GLO + G4 can undo an operation in the current session.', 'Export a complete backup with JIANT Studio or the installer as well. Device project slots and computer backups serve different purposes.') + p(`Continue with ${enLink('saving', 'Saving and recovery')}.`)),
+  ]);
+
+  add('controls', ['入门', 'Getting started'], ['面板与操作', 'Panel and operation'], ['用按键、旋钮与屏幕提示定位当前操作。', 'Use the controls and screen hints to identify the current operation.'], 'ALGORITHM PRESETS SELECT KNOB HOME SHIFT OCT controls gestures', ['manual', 'readme'], [
+    s('panel', '主要控件', table(['控件', '作用'], [['ALGORITHM', '选择当前轨道。旋钮参数和按键演奏都作用于所选轨。'], ['PRESETS', '通常选择预设；在音序页面移动步进光标，其他页面按屏幕定义工作。'], ['SELECT', '沿当前功能的页面链翻页；列表或菜单中选择项目。'], ['KNOB 1–4', '调整屏幕上方对应参数卡的数值。'], ['OCT− / OCT+', '演奏时移调；菜单中常用于返回、取消或执行，依屏幕提示。'], ['SHIFT', '按住 HOME 进入修饰层，再按其他物理键触发次级功能。']]), 'Main controls', table(['Control', 'Function'], [['ALGORITHM', 'Selects the current track. Knobs and keyboard input affect that track.'], ['PRESETS', 'Usually selects presets; moves the step cursor on sequencer pages and follows page-specific assignments elsewhere.'], ['SELECT', 'Moves through the current section’s page chain; selects in lists and menus.'], ['KNOB 1–4', 'Adjust the parameter cards shown above them.'], ['OCT− / OCT+', 'Transpose while playing; in menus they return, cancel or execute as shown on screen.'], ['SHIFT', 'Hold HOME and press another physical key to access its secondary function.']])) ,
+    s('screen', '先看页面提示', ul('屏幕顶部显示当前轨道和引擎；页面标题、参数卡与底部提示会随操作变化。', '功能键短按打开对应页面组；SELECT 浏览该组页面。按住功能键会显示快捷层，按键映射以当前屏幕为准。', 'JIANT 的多个页面在 V10.8.65 起使用较大的标题和旋钮页脚提示；仍应先确认当前页名称，再转动旋钮。'), 'Read the screen', ul('The top bar identifies the selected track and engine. Page title, parameter cards and footer hints change with the current view.', 'Tap a section button to open its page group and use SELECT to browse. Hold a section button for its shortcut layer; follow the displayed key map.', 'Since V10.8.65, many pages use larger titles and knob hints in the footer. Confirm the page before turning a knob.')),
+    s('transport', '录制与播放状态', ul('REC 武装或结束录音，PLAY 启动或停止传输。录音不会因为停止播放而自动结束。', '音序步进编辑与实时演奏是不同工作状态。编辑前查看 REC 和 PLAY 状态，避免把试奏写入录音。', '误操作后可用 REC + A3 撤销/重做，GLO + G4 撤销；不同功能页的撤销范围以页面说明为准。'), 'Recording and transport', ul('REC arms or ends recording; PLAY starts or stops transport. Stopping playback does not automatically end recording.', 'Step editing and live performance are distinct states. Check REC and PLAY before trying notes to avoid recording them unintentionally.', 'REC + A3 toggles undo/redo; GLO + G4 undoes. Undo scope depends on the active operation.')),
+  ]);
+
+  add('pages', ['入门', 'Getting started'], ['页面与快捷层', 'Pages and layers'], ['理解页面组、翻页和按住功能键后的快捷映射。', 'Understand page groups, navigation and held-button shortcuts.'], '页面 SELECT layer 快捷键 hold gestures', ['manual', 'readme'], [
+    s('navigation', '页面导航规则', ul('SELECT 每次转动切换当前功能组中的一页；不同功能各自记住上次页面。', '从外部按功能键进入时回到该组上次页面；已经在组内时，短按进入下一组页面。', 'PRESETS 主要选择声音预设；在 SEQ 页面则移动步进位置。不要把 PRESETS 当作通用翻页旋钮。'), 'Page navigation', ul('Each SELECT detent moves one page within the current section. Sections remember their last page.', 'Entering a section from elsewhere returns to its last page. Tapping its button while already inside advances to the next group page.', 'PRESETS mainly selects sound presets; on SEQ pages it moves the step position. It is not a general page knob.')),
+    s('layers', '按住功能键', ul('按住 FX、GLO、SAVE、EDIT、LFO、SCL、SEQ 等功能键时，按键和旋钮会临时映射为快捷操作。', '先按住目标功能键，再按屏幕列出的音符键或转动旋钮。松开按键后通常返回原页面。', '例如按住 SEQ 可进入 SEQ EDIT；按住 SAVE 可查看保存快捷操作；具体映射随版本变化。'), 'Held layers', ul('Hold section buttons such as FX, GLO, SAVE, EDIT, LFO, SCL or SEQ to temporarily map the keyboard and knobs to shortcuts.', 'Hold the target button, then press a key or turn a knob shown on screen. Releasing the button usually returns to the page.', 'For example, holding SEQ opens SEQ EDIT; holding SAVE exposes save shortcuts. Maps can change by release.')),
+    s('home', 'HOME 与生成器入口', ul('HOME 返回主界面；HOME + SELECT 打开歌曲 GENERATOR。首页还可切换 MACROS、BEING、ECO 等功能页。', 'GENERATOR 的参数按屏幕分组浏览。先试听草稿，再保存为工程；已保存的生成草稿会成为当前打开工程。'), 'HOME and generator', ul('HOME returns to the main screen; HOME + SELECT opens the song GENERATOR. HOME also exposes MACROS, BEING and ECO pages.', 'Browse generator controls by the displayed groups. Audition a draft before saving; a saved generator draft becomes the open project.')),
+  ]);
+
+  add('engines', ['声音', 'Sound'], ['音源引擎', 'Sound engines'], ['选择音源并进入对应编辑页。', 'Choose an engine and edit it on its assigned pages.'], 'DRUM-X ANALOG PHASE FM6 VOICE ANIMAL MATH WHEEL WEST STRING ADD EXT', ['readme', 'manual'], [
+    s('list', '引擎列表', table(['引擎', '主要用途'], [['DRUM-X', '八音色鼓组与合成打击声。'], ['ANALOG、PHASE', '模拟振荡器与相位失真音色。'], ['FM6', '六算子 FM 音源，可编辑算子并导入 DX7 音色库。'], ['VOICE、ANIMAL', '人声共振与动物/物理建模音色。'], ['MATH、WHEEL、WEST', '字节/浮点公式、风琴音源与西海岸合成。'], ['STRING、ADD', 'Karplus–Strong 弦音与加法合成。'], ['EXT', 'USB 音频输入或 SWARM 蓝牙环境输入。']]), 'Engine list', table(['Engine', 'Use'], [['DRUM-X', 'Eight-voice kits and synthesized percussion.'], ['ANALOG, PHASE', 'Analog oscillators and phase-distortion sounds.'], ['FM6', 'Six-operator FM with editable operators and DX7 bank import.'], ['VOICE, ANIMAL', 'Formant voice and physical animal models.'], ['MATH, WHEEL, WEST', 'Byte/float formulas, drawbar organ and West Coast synthesis.'], ['STRING, ADD', 'Karplus–Strong strings and additive synthesis.'], ['EXT', 'USB audio input or SWARM Bluetooth environment input.']])) ,
+    s('edit', '编辑音色', ol('用 ALGORITHM 选择轨道。', '用 PRESETS 选择该引擎的预设。', '按 EDIT，用 SELECT 浏览引擎页面；调节 KNOB 1–4 对应的参数。不同引擎拥有不同页面与参数。', '转到 FILTER、ENV、LFO 和 FX 页面塑造音色。调节后试听并保存工程或预设。'), 'Edit a sound', ol('Select a track with ALGORITHM.', 'Choose an engine preset with PRESETS.', 'Press EDIT and browse engine pages with SELECT. Adjust the parameters assigned to KNOB 1–4; each engine has its own pages.', 'Shape the sound with FILTER, ENV, LFO and FX. Audition it, then save the project or preset.')),
+    s('fm6', 'FM6 与音色库', ul('FM6 的 EDIT 页面可选择算子、设置频率比/固定频率、微调、音量与包络。屏幕算法图显示算子关系。', '编辑会使该轨道持有自己的音色槽（SLOT OWN）；修改随工程保存，宏仍可叠加调制。', '在网页编辑器导入 32 音色 DX7 Cartridge (.syx)，发送到设备 Voice Bank。FM6 的 SLOT 可选择 F1–F8、OWN、B1–B32；空音色槽会跳过。请保留原始 .syx：完整工程备份不包含独立 Voice Bank。'), 'FM6 and voice banks', ul('FM6 EDIT pages select an operator and set ratio/fixed frequency, fine tuning, level and envelope. The algorithm diagram shows operator routing.', 'Editing gives the track its own voice slot (SLOT OWN). The project stores it; macros still modulate over it.', 'Import a 32-voice DX7 cartridge (.syx) in the web editor and send it to the device Voice Bank. FM6 SLOT selects F1–F8, OWN or B1–B32; empty slots are skipped. Keep the original .syx because full project backups omit the separate Voice Bank.')),
+    s('limits', '轨道与性能', ul('轨道数在 MENU → TRACKS 设置；出厂使用较少轨道以控制负载。更改轨道数后检查每轨音源和编排。', 'FX、FM6 和高密度音源会增加处理器负载。MENU → ABOUT 可查看设备状态；出现爆音时先减少并行音源或效果。', '外部 EXT 输入会监听 USB 音频或蓝牙环境信号；使用 SWARM 时还可按与蓝牙设备的距离产生音高。'), 'Tracks and performance', ul('Set the number of tracks in MENU → TRACKS. The factory setup uses fewer tracks to manage load. Check each track’s engine and arrangement after changing it.', 'FX, FM6 and dense voices increase processing load. Check device status in MENU → ABOUT; reduce simultaneous voices or effects if audio breaks up.', 'EXT can monitor USB audio or Bluetooth environment input. In SWARM mode, pitch can respond to proximity to Bluetooth devices.')),
+  ]);
+
+  add('drums', ['声音', 'Sound'], ['DRUM-X 鼓组', 'DRUM-X kits'], ['编辑鼓组、鼓声音色和鼓轨步骤。', 'Edit kits, drum voices and drum steps.'], 'DRUM-X KIT SOUND CROSS MOD FILTER acoustic', ['manual', 'readme'], [
+    s('kit', '鼓组页面', ul('DRUM-X 包含 KIT、KIT 2、SOUND、SOUND 2、SOUND 3、SOUND 4、CROSS MOD 和 FILTER 页面。', '先在 KIT 选择整体音色，再进入 SOUND 页面选择单个打击声。KIT 2 提供 NOISE、BODY、GLUE 和 GAIN；每个 SOUND 页显示该声音可编辑参数。', 'BODY 是鼓腔共振，GAIN 为干净增益（0 至 +12 dB）。保存整个工程以保留鼓组修改。'), 'Kit pages', ul('DRUM-X pages are KIT, KIT 2, SOUND, SOUND 2, SOUND 3, SOUND 4, CROSS MOD and FILTER.', 'Choose the overall kit on KIT, then edit individual percussion voices on SOUND pages. KIT 2 provides NOISE, BODY, GLUE and GAIN; each SOUND page shows its assigned parameters.', 'BODY controls shell resonance; GAIN is clean gain (0 to +12 dB). Save the project to retain kit edits.')),
+    s('sound', '单个鼓声音色', ol('选择 DRUM-X 轨并进入 SOUND 页面。', 'KNOB 1 选择鼓声音色；用 SELECT 浏览 SOUND 2–4。', '调节屏幕参数，例如 PITCH、DECAY、LEVEL、NOISE、COLOR、PMOD、WAVE、FILTER 和 KEY MAP。', '试听当前音色；编辑完保存工程。修改 DRUM-X 的 FM 调制波形时，可从 MATH 公式列表中选择。'), 'Edit a drum voice', ol('Select a DRUM-X track and open SOUND.', 'Select a voice with KNOB 1; browse SOUND 2–4 with SELECT.', 'Adjust displayed parameters such as PITCH, DECAY, LEVEL, NOISE, COLOR, PMOD, WAVE, FILTER and KEY MAP.', 'Audition the voice and save the project. MATH formulas are available as FM modulator waves for DRUM-X.')),
+    s('sequence', '写入鼓步', ul('按 SEQ 进入音序器，DRUM-X 轨显示鼓组网格。每个列位置代表一步，轨道的 LENGTH 和 DIV 决定循环范围与步进速度。', '按对应步键切换该步的打击声；按住 SEQ 可进入音序工具层。', '录制时 REC 会把演奏写入当前步骤；手动清除前先确认已选步骤范围，SEQ EDIT 的动作支持撤销。'), 'Program drum steps', ul('Press SEQ to open the sequencer. A DRUM-X track shows the kit grid. LENGTH and DIV set the loop span and step rate.', 'Press a step key to toggle its percussion voice. Hold SEQ for the sequencer tool layer.', 'REC can record played hits into the current steps. Confirm the selected range before clearing; SEQ EDIT actions support undo.')),
+  ]);
+
+  add('sequencer', ['作曲', 'Sequencing'], ['音序器与录音', 'Sequencer and recording'], ['编排 64 步音序、参数锁、自动化和步进组件。', 'Build 64-step patterns with locks, automation and step components.'], 'SEQ STEP NOTE EUCLID MODES STEP FX REC edit undo parameter lock automation', ['manual', 'readme'], [
+    s('pattern', '音序页面与步数', ul('按 SEQ 浏览 PATTERN、STEP、NOTE、TRACK、PLAYHEADS、COMP、AUTOMATION、AUTO LIST、EUCLID、MODES 等页面。页面内容随所选引擎变化。', 'PATTERN 设置步数、步进分拍与摆动；最长 64 步。长度超过 16 步时，V10.8.76 起首次会提示 PRESETS: STEPS 1-16 OF 64；旋转 PRESETS 移动步进光标。', '音符轨可在 NOTE 页面编辑音高、位置和微移；鼓轨显示网格。SELECT 切换页面，旋钮功能以屏幕卡片为准。'), 'Pages and length', ul('Press SEQ to browse PATTERN, STEP, NOTE, TRACK, PLAYHEADS, COMP, AUTOMATION, AUTO LIST, EUCLID and MODES. Available pages depend on the engine.', 'PATTERN sets length, division and swing; patterns support up to 64 steps. Since V10.8.76, a long pattern initially hints PRESETS: STEPS 1-16 OF 64; turn PRESETS to move the step cursor.', 'Melodic tracks edit pitch, position and microtiming on NOTE; drum tracks show a grid. Use SELECT to browse and follow each screen’s knob cards.')),
+    s('step-edit', '编辑单步与参数锁', ol('按 SEQ 进入 STEP 或 NOTE 页面，使用 PRESETS 选择步进。', '选中音符步后按对应琴键设置音高；旋钮编辑力度、门限和位置。SEQ → STEP 的 KNOB 4 设置 VEL，并可切换 ACC、SLD、A+S。', '在目标步按住 EDIT 并调节参数写入参数锁；具体锁定参数会显示在 LOCKS/自动化页面。', '需要批量处理时按住 SEQ 打开 SEQ EDIT：选范围、选 ACTION 和强度，按 OCT+ 执行；F#5 撤销/重做。操作前查看屏幕列出的范围。'), 'Edit steps and locks', ol('Open STEP or NOTE under SEQ and select a step with PRESETS.', 'On a melodic step, press a key to set pitch; use knobs for velocity, gate and position. SEQ → STEP KNOB 4 sets VEL and can switch to ACC, SLD or A+S.', 'Hold EDIT while adjusting a parameter on the selected step to write a parameter lock. Review locked values in the lock/automation pages.', 'For batch edits, hold SEQ to open SEQ EDIT. Select a range and action, set its amount, then press OCT+; F#5 undoes/redoes. Check the displayed range first.')),
+    s('components', '步进组件与欧几里得节奏', ul('SEQ → STEP FX 的白键可实时触发节奏组件；与 REC 同时使用会把组件及其数值写入步骤。组件包括断奏、连击、琶音、移八度、随机、移调、和弦与静音。', 'EUCLID 用 HITS、STEPS（2–64）和 ROTATE 生成节奏。DRUM-X 可单独选择鼓声音色或对整个鼓组写入密度；旋律轨可按音阶生成音符。', 'MODES 在鼓轨提供 ACCENT、GHOST、RATCHET、VARY；旋律轨提供 MOTION、HARMONY、OCTAVE、SLIDE。OCT+ 生成变体，OCT− 返回锚点。'), 'Components and Euclid', ul('White keys on SEQ → STEP FX trigger components live. Holding REC writes the component, value and duration into a step. Components include stutter, ratchet, arpeggio, octave, random, transpose, chord and mute.', 'SEQ → EUCLID uses HITS, STEPS (2–64) and ROTATE to generate a pattern. DRUM-X can target one voice or the whole kit; melodic tracks can use the scale.', 'MODES offers ACCENT, GHOST, RATCHET and VARY for drums; melodic tracks add MOTION, HARMONY, OCTAVE and SLIDE. OCT+ generates a variation; OCT− returns to the anchor.')),
+    s('recording', '实时录音与撤销', ul('REC 与 PLAY 分别控制录音和传输。录音输入可以是设备按键或 MIDI；量化开关为 REC + B3，REC Q 在 REC 层的 KNOB 2。', 'REC + A3 撤销或重做。编辑单轨重录时按住 REC 并选轨，OCT− 撤销该次录制；播放期间仍要确认录音状态。', 'SEQ + E5 / F5 复制或粘贴整条音序；选择多个步键后可批量操作。清除范围前检查屏幕提示。'), 'Live recording and undo', ul('REC and PLAY control recording and transport independently. Record from the FM-1 keys or MIDI; REC + B3 toggles quantization and REC-layer KNOB 2 sets REC Q.', 'REC + A3 undoes/redoes. To redo one track, hold REC and select it; OCT− undoes that take. Check recording state during playback.', 'SEQ + E5 / F5 copies or pastes a full sequence. Multiple step keys select a range; check the displayed range before clearing.')),
+  ]);
+
+  add('songs', ['作曲', 'Sequencing'], ['歌曲与现场编排', 'Songs and live arrangement'], ['在 JAM 演奏片段，在 TAKE 记录变化，并用 ARRANGE 排列歌曲。', 'Perform sections in JAM, record changes in TAKE and arrange songs.'], 'JAM TAKE ARRANGE LOCK SONG REC section scene timeline', ['manual', 'readme'], [
+    s('jam', 'JAM：现场切换片段', ul('HOME → JAM 在现场切换每条轨道的 A–D 音序。F3–B3 选择片段，OCT+ 开始，OCT− 停止；CAMBIO 设置切换生效时机。', 'REC 录制切换过程。K4 LOCK 锁定已录片段，后续演奏标记为 YOU，可在伴奏上继续演奏。', '演出前确认各轨的 A–D 均有内容，并明确切换的量化位置。'), 'JAM: perform sections', ul('HOME → JAM switches each track’s A–D sequence live. F3–B3 selects a section, OCT+ starts and OCT− stops; CAMBIO sets when a switch takes effect.', 'REC records the changes. K4 LOCK plays the recorded take; additional playing is marked YOU.', 'Before performing, check that each track has content in A–D and confirm the quantized switch point.')),
+    s('take-arrange', 'TAKE 与 ARRANGE', ul('TAKE 编辑已录制的片段变化：KNOB 1 选行、KNOB 2 移动、KNOB 3 选音序、KNOB 4 设小节数；OCT+ 新增，OCT− 删除。', 'ARRANGE 按行和轨道组织歌曲。时间线每行可引用四个歌曲片段中的音序，并在行内设置 MUTE、THIN、FILL、HALF、REV、SHIFT、移八度或 VAR 1–4。', 'SAVE → TIMELINE 显示各行与轨道的编排；行复制会显示 ROW DUPLICATED。检查行顺序和结尾后保存工程。'), 'TAKE and ARRANGE', ul('TAKE edits recorded changes: KNOB 1 selects a row, KNOB 2 moves it, KNOB 3 selects a sequence and KNOB 4 sets bars. OCT+ adds; OCT− deletes.', 'ARRANGE builds the song by rows and tracks. Each row can reference a sequence from one of four sections and apply MUTE, THIN, FILL, HALF, REV, SHIFT, octave shift or VAR 1–4 to that row.', 'SAVE → TIMELINE shows rows and track lanes. Row duplication displays ROW DUPLICATED. Check order and ending, then save the project.')),
+    s('capacity', '歌曲数量与工程限制', ul('V10.8.78 支持 6 首歌曲，每首含 A–D 四个片段；歌曲和工程使用不同保存入口。', '从旧版本更新前导出完整备份。旧版第 7、8 首歌不再载入；V10.7 之前的旧工程需要 JIANT Studio 转换，设备会显示 OLD PROJECT: OPEN IN STUDIO。', '如旧工程未能转换，不要覆盖原槽；先使用 Studio 转换并确认新工程播放正常，再另存。'), 'Song and project limits', ul('V10.8.78 supports six songs, each with sections A–D. Songs and projects have distinct save operations.', 'Export a full backup before updating from older versions. Songs 7 and 8 no longer load; projects from before V10.7 need conversion in JIANT Studio. The device shows OLD PROJECT: OPEN IN STUDIO.', 'If conversion fails, do not overwrite the original slot. Convert in Studio, verify playback and save as a separate project.')),
+  ]);
+
+  add('generator', ['作曲', 'Sequencing'], ['歌曲生成器', 'Song generator'], ['生成歌曲草稿，调整风格后再保存和演奏。', 'Generate a song draft, shape its style, then save and perform it.'], 'GENERATOR HOME SELECT genre mood radio explore song draft', ['manual', 'readme'], [
+    s('generate', '生成歌曲草稿', ol('按 HOME 返回主画面，再按住 HOME 转 SELECT 打开 GENERATOR。', '选择 GENRE、TEMPO 和能量等参数；选择随机种子或生成风格后试听。每种风格会影响音色、节奏、和弦与编排。', '使用 OCT+ 生成/采用新方案，OCT− 回到上一锚点。确认草稿满意后，通过 SAVE → PROJECTS 保存。'), 'Generate a song draft', ol('Press HOME, then hold HOME and turn SELECT to open GENERATOR.', 'Set GENRE, TEMPO and energy. Choose a seed or style and audition the result; each genre shapes sounds, rhythm, harmony and arrangement.', 'Use OCT+ to generate/adopt a variation and OCT− to return to the prior anchor. Save a satisfactory draft in SAVE → PROJECTS.')),
+    s('radio', 'RADIO、MOOD 与 RESOUND', ul('RADIO 可在生成草稿播放结束后接续生成下一首；它只在生成器草稿播放时生效。按 OCT+ 启动连续生成。', 'MOOD 调整音乐能量和鼓组倾向；随机风格下也会影响速度。RADIO 和 MOOD 不随工程保存。', 'GLO + A4 执行 RESOUND：为整首歌换新音色并保留音符。操作前先保存工程；GLO + G4 撤销当前会话中的变化。'), 'RADIO, MOOD and RESOUND', ul('RADIO can generate another piece when a draft finishes. It only runs while a generated draft plays; press OCT+ to start continuous generation.', 'MOOD shifts energy and drum density and can influence tempo with random genres. RADIO and MOOD are not saved with the project.', 'GLO + A4 runs RESOUND: new sounds for the whole song while keeping its notes. Save first; GLO + G4 undoes the change in the current session.')),
+    s('user-formula', 'MATH 自定义公式', ul('V10.8.75 起，MATH 轨可使用 ALGO USER 公式。公式在网页编辑器的 MATH 标签中编写或生成，可试听后发送至轨道。', '每条 MATH 轨可保存一条最多 64 字节公式；公式格式兼容 JIANT BYTE。INT 公式用于 BYTE 波形，FIX 公式用于 FLOAT。最多同时运行 4 个 USER 声部。', 'V10.8.77 起，MATH TIME 可设定公式时间行为；默认 LOCK 时，音符只改变音高而不改变公式速度。V10.8.78 的 MATH BYTE MORE 页面新增 ALGO B 与 MORPH，可在两条公式间混合；MORPH 为 0 时保持原公式声音。'), 'MATH user formulas', ul('Since V10.8.75, MATH tracks support ALGO USER. Write or generate a formula in the editor’s MATH tab, audition it and send it to the track.', 'Each MATH track stores one formula up to 64 bytes, in JIANT BYTE format. INT formulas use BYTE waves; FIX formulas use FLOAT. Up to four USER voices can play at once.', 'Since V10.8.77, MATH TIME controls formula timing; with the default LOCK, notes transpose pitch without changing formula speed. V10.8.78 adds ALGO B and MORPH on MATH BYTE MORE to blend two formulas; MORPH 0 preserves the original sound.')),
+  ]);
+
+  add('effects', ['声音', 'Sound'], ['效果器与总线', 'Effects and master'], ['调整轨道发送、效果器和总线处理。', 'Set track sends, effect models and master processing.'], 'FX delay reverb chorus slicer OTT DIST MASTER EQ TAPE', ['manual', 'changelog'], [
+    s('routing', '效果路由', ul('按 FX 浏览 TRACK、SENDS、DLY、REVERB、CHORUS、SLICER、MASTER 与 DIST 页面。TRACK 效果在单轨处理；共享效果器和 MASTER 页面影响整体混音。', '每条轨道在 SENDS 设置送入混响、延迟等效果的量。先降低发送量，再逐步增加，避免尾音掩盖节奏。', 'FX 页面旋钮参数直接显示在屏幕卡片上；调节效果前确认轨道选择与页面。'), 'Effect routing', ul('Use FX to browse TRACK, SENDS, DLY, REVERB, CHORUS, SLICER, MASTER and DIST pages. TRACK effects process one track; shared effects and MASTER affect the mix.', 'Set per-track reverb and delay sends in SENDS. Start low and raise gradually so tails do not mask the rhythm.', 'Effect parameters appear on screen. Confirm the selected track and page before changing them.')),
+    s('models', '延迟、混响与失真', ul('延迟和混响可通过按住 OCT+ 并转 KNOB 4 设置 GATE；0 关闭，增大后会在输入停止一段时间后截断尾音。', '混响包含 ROOM、SPRING、SHIMMER、RESO、CLOUD 等模型；V10.8.74 在 FX → REVERB 增加 GATE 页面。', 'DIST TYPE 0–5 保持原类型；V10.8.72 增加 RING、STEPS、XOR、WOB、SFOLD、SAT。OTT 为每轨双段压缩器，V10.8.73 的 DEPTH 85–100 是强压缩区，音量会明显上升。'), 'Delay, reverb and distortion', ul('On delay and reverb, hold OCT+ and turn KNOB 4 to set GATE. Zero disables it; higher values cut the tail after input stops.', 'Reverb models include ROOM, SPRING, SHIMMER, RESO and CLOUD. V10.8.74 added a GATE page under FX → REVERB.', 'DIST types 0–5 remain; V10.8.72 added RING, STEPS, XOR, WOB, SFOLD and SAT. OTT is a per-track two-band compressor. DEPTH 85–100 is an extreme zone in V10.8.73 and raises loudness substantially.')),
+    s('master', '总线与输出', ul('MASTER 包含总电平、四段 EQ、TAPE 磁带饱和与 wow、CLIP/限幅等处理。总输出电平会影响 USB 音频。', 'USB → STEMS 可将 T1–T6 与 FX 分轨录入 DAW；普通 USB 音频为立体声。', '若出现削波，先降低各轨 LEVEL 或总线输入；不要只依靠 MASTER 音量旋钮解决数字过载。'), 'Master and outputs', ul('MASTER includes overall level, four-band EQ, TAPE saturation and wow, plus CLIP/limiting. Master level affects USB audio output.', 'USB → STEMS sends T1–T6 and FX separately to a DAW; ordinary USB audio is stereo.', 'If clipping occurs, reduce track levels or bus input first. The MASTER knob alone does not prevent internal digital overload.')),
+  ]);
+
+  add('modulation', ['声音', 'Sound'], ['调制与动态', 'Modulation and motion'], ['用包络、LFO、矩阵和宏控制声音变化。', 'Shape sound with envelopes, LFOs, matrix routes and macros.'], 'ENV LFO MOD MATRIX macros MSEQ LIFE', ['manual', 'readme'], [
+    s('sources', '调制来源与目标', ul('按 ENV 编辑音量/音色包络；按 LFO 调整周期波形与速率；按住 LFO 可将旋钮作为临时演奏调制。', 'LFO → MOD 矩阵为来源分配目标和 AMOUNT。V10.8.22 起，SRC/DEST 页面会显示完整路由名称，例如 LFO > FILTER CUTOFF。', 'FILTER 的 CUT 可启用 KEY TRK 跟随音高；菜单 EDIT → FILTER 页面按住 OCT+ 并转 KNOB 2 可选 OFF、50、100 或 NOTE。'), 'Sources and destinations', ul('Use ENV for amplitude/timbre envelopes and LFO for cyclic modulation. Holding LFO can temporarily map knobs to performance modulation.', 'Assign destinations and AMOUNT in LFO → MOD. Since V10.8.22, SRC/DEST pages show full route names such as LFO > FILTER CUTOFF.', 'FILTER CUT can track pitch. On EDIT → FILTER, hold OCT+ and turn KNOB 2 to choose OFF, 50, 100 or NOTE.')),
+    s('macros-life', '宏、MSEQ 与 LIFE', ul('LFO → MACROS 的宏可以路由到多个参数，总计最多 16 条目的；MOD 矩阵可将 M1–M4 作为调制目标。', 'MSEQ 以步骤序列输出调制值；选择目标后设置步数、速率和深度，再启动传输试听。', 'LIFE 让轨道间互相调制。KNOB 3 STEREO 调整立体声作用量；旧工程中的 PUMP 会映射为 STEREO。'), 'Macros, MSEQ and LIFE', ul('Macros in LFO → MACROS can route to multiple parameters, up to 16 routes total. M1–M4 are available as destinations in the MOD matrix.', 'MSEQ sends a stepped modulation sequence. Choose a destination, set length, rate and amount, then audition with transport running.', 'LIFE lets tracks modulate each other. KNOB 3 STEREO sets the stereo amount; older projects using PUMP map to STEREO.')),
+  ]);
+
+  add('performance', ['演奏', 'Performance'], ['现场演奏', 'Live performance'], ['使用片段切换、打击效果与音色变体进行演奏。', 'Perform with section changes, punch-ins and sound variations.'], 'performance punch-in FX keys DJ filter RESOUND', ['manual', 'readme'], [
+    s('punch', '按键效果与序列组件', ul('按住 FX 可在键盘上触发打击效果；按屏幕映射键并保持按下，松开后效果结束。MENU → CONTROL → FX LATCH ON 可切换为按键开关模式。', 'SEQ → STEP FX 的白键触发节奏组件；黑键可实时改变序列播放方式，例如反向、乒乓、随机或稀疏。', '若效果层占用按键，先松开 FX 或再次按 FX 返回正常演奏，避免把层内操作误当音符。'), 'Punch-ins and sequence components', ul('Hold FX to trigger punch-in effects on the keyboard. Hold a mapped key for the effect; it ends on release. MENU → CONTROL → FX LATCH ON changes to toggle behavior.', 'White keys on SEQ → STEP FX trigger rhythmic components; black keys can change sequence playback in real time, such as reverse, ping-pong, random or thin.', 'If the FX layer is active, release FX or press it again to return to normal playing before entering notes.')),
+    s('mutate', 'EUCLID 变体与撤销', ul('EUCLID 页面 OCT+ 生成新变体，OCT− 返回锚点。可在 EUCLID 页面按住 OCT+ 并转 KNOB 4 设置 EVERY（OFF、1、2、4、8 小节）自动变化。', 'GLO + G4 撤销；REC + A3 在支持的录制和编辑操作中切换撤销/重做。保存工程后，撤销不等同于恢复旧文件。', '演出前确认传输状态、片段切换时机和自动变体周期。'), 'Variations and undo', ul('On EUCLID, OCT+ creates a variation and OCT− returns to the anchor. Hold OCT+ and turn KNOB 4 to set EVERY (OFF, 1, 2, 4 or 8 bars) for automatic changes.', 'GLO + G4 undoes; REC + A3 toggles undo/redo for supported recording and editing operations. Saving a project is not the same as keeping an undo history.', 'Before performing, confirm transport state, section switch timing and the mutation interval.')),
+  ]);
+
+  add('saving', ['保存', 'Saving'], ['保存与恢复', 'Saving and recovery'], ['区分工程槽、音色库和完整备份。', 'Distinguish project slots, voice banks and complete backups.'], 'save project backup restore overwrite voice bank songs', ['manual', 'readme', 'studio'], [
+    s('projects', '工程槽与歌曲', ul('SAVE → PROJECTS 用于保存、载入、重命名或复制工程。选槽后确认操作，再按屏幕提示输入名称。', '覆盖已有工程会先询问。确认前核对槽号和工程名；OCT− 取消，OCT+ 继续。SAVE → TIMELINE 检查当前歌曲结构。', 'SAVE 快捷层可在播放时快速保存轨道片段；对已有内容执行覆盖前同样会提示确认。'), 'Projects and songs', ul('SAVE → PROJECTS saves, loads, renames or copies a project. Select a slot, choose the action and enter a name as prompted.', 'Overwriting a used project asks first. Check the slot and name; OCT− cancels and OCT+ proceeds. Review song structure in SAVE → TIMELINE.', 'The SAVE shortcut layer can quickly store a track section during playback. Overwriting existing content still asks for confirmation.')),
+    s('backup', '完整备份与音色库', ul(`通过${ext(studio, 'JIANT Studio')}或安装器创建并下载完整备份。更新固件或返回原厂前先备份，保留导出的文件。`, 'FM6 Voice Bank 独立存储，不包括在工程完整备份内；另存 DX7 .syx 文件。用户采样不属于 JIANT 功能。', '回到原厂前，JIANT 安装器会先生成完整备份。恢复时重新安装 JIANT，再通过编辑器恢复备份。'), 'Full backup and voice bank', ul(`Create and download a full backup with ${ext(studio, 'JIANT Studio')} or the installer. Keep the file before firmware updates or returning to stock.`, 'The FM6 Voice Bank is stored separately and is not included in the full project backup; keep the DX7 .syx file too. User samples are not part of JIANT.', 'Before returning to stock, the JIANT installer creates a full backup. Reinstall JIANT later and restore through the editor.')),
+    s('compat', '版本兼容与恢复', ul('V10.8.78 之前工程最多保存 8 首歌，新版仅保留 6 首；迁移时先导出完整备份并确认旧槽可恢复。', 'V10.7 以前的工程需要 JIANT Studio 转换，旧工程不会被设备自动覆盖；提示 OLD PROJECT: OPEN IN STUDIO 时，改用 Studio 打开。', '升级中断导致黑屏时，先尝试进入 WL80UBOOT 并重新运行安装器。不要使用其他芯片镜像或手动擦除闪存。'), 'Compatibility and recovery', ul('Projects before V10.8.78 could hold eight songs; newer firmware keeps six. Export a full backup and confirm it is recoverable before migrating.', 'Projects before V10.7 need conversion in JIANT Studio and are not overwritten by the device. Use Studio when the screen says OLD PROJECT: OPEN IN STUDIO.', 'If an interrupted update leaves a black screen, first check for WL80UBOOT and rerun the installer. Do not use another chip image or erase flash manually.')),
+  ]);
+
+  add('midi-usb', ['连接', 'Connections'], ['MIDI 与 USB', 'MIDI and USB'], ['连接外部键盘、同步时钟并录制音频。', 'Connect a keyboard, sync clock and record audio.'], 'MIDI USB audio stems Bluetooth MIDI host CC', ['midi', 'manual', 'readme'], [
+    s('midi', 'MIDI 输入与时钟', ul('FM-1 支持 USB MIDI、TRS MIDI 与蓝牙 MIDI。MENU → MIDI 设置接收通道、时钟来源和同步行为。', 'USB HOST 可连接兼容键盘；V10.8.69 起重试连接并支持更多键盘。使用前先选好目标轨道和录音状态。', `CC 对应关系和同步例子见${ext(refs.midi[2], 'JIANT MIDI 指南')}。`), 'MIDI input and clock', ul('FM-1 supports USB MIDI, TRS MIDI and Bluetooth MIDI. Configure receive channel, clock source and sync behavior in MENU → MIDI.', 'USB HOST can connect compatible keyboards. Since V10.8.69, connection retries and more keyboards are supported. Select the target track and recording state first.', `See the ${ext(refs.midi[2], 'JIANT MIDI guide')} for CC mappings and sync examples.`)),
+    s('audio', 'USB 音频与分轨', ul('将 FM-1 用数据线连接电脑，可作为 USB 音频设备。默认输出立体声，USB → STEMS 提供 T1–T6 与 FX 分轨。', 'DAW 中选择 FM-1 音频输入/输出设备，匹配采样率并检查监听路径，避免回授。录音前先确认主音量和轨道电平。', '外部 USB 音频可由 EXT 音源接入轨道。若要同时使用电脑声音与 FM-1 音色，检查 USB 输入和 EXT 路由。'), 'USB audio and stems', ul('Connect the FM-1 to a computer with a data cable to use USB audio. Stereo is the default; USB → STEMS exposes T1–T6 and FX separately.', 'Select FM-1 as the DAW audio device, match sample rate and check monitoring to avoid feedback. Set master and track levels before recording.', 'External USB audio can feed an EXT track. Check USB input and EXT routing when combining computer audio with FM-1 sounds.')),
+    s('bluetooth', '蓝牙与外部输入', ul('蓝牙 MIDI 可接收外部音符和控制；SWARM 使用蓝牙环境信息生成声音。按 MENU → CONTROL 设置蓝牙相关选项。', 'SWARM 的 PROX 模式按与蓝牙设备的接近程度改变音高。测试时先降低 MASTER 音量。', '对外部输入无声时，检查输入源、目标轨道、USB/蓝牙连接和轨道静音。'), 'Bluetooth and external input', ul('Bluetooth MIDI receives external notes and controls; SWARM uses Bluetooth surroundings as a sound source. Configure Bluetooth options under MENU → CONTROL.', 'In SWARM PROX mode, pitch responds to proximity to Bluetooth devices. Lower MASTER before testing.', 'If external input is silent, check the source, target track, USB/Bluetooth connection and track mute.')),
+  ]);
+
+  add('installation', ['设置', 'Setup'], ['安装、更新与回退', 'Install, update and return to stock'], ['先备份，按固件来源选择安装路径。', 'Back up first and use the correct installation path.'], 'installer install V16 V15 official return backup firmware recovery', ['installer', 'readme', 'changelog'], [
+    s('requirements', '安装前检查', ul('使用电脑上的 Chrome 或 Edge；Android 可用 Chrome 与 USB OTG。iPhone 和 iPad 不支持 Web MIDI 安装。', '准备可传输数据的 USB 线，直连电脑并保持连接直到页面显示 Done。安装前导出完整备份并保留原厂固件文件。', 'JIANT 是 FM-1 自定义固件。不要将 FM-1 固件用于 SMK-37 等其他硬件。'), 'Before installing', ul('Use Chrome or Edge on a computer; Android Chrome can work with USB OTG. iPhone and iPad do not support Web MIDI installation.', 'Use a USB data cable directly to the computer and keep it connected until the page reports Done. Export a full backup and keep the stock firmware file.', 'JIANT is custom firmware for FM-1. Do not use FM-1 firmware on SMK-37 or other hardware.')),
+    s('install-path', '安装与返回原厂', ol(`打开${ext(installer, 'JIANT 安装器')}并连接设备。`, '从原厂 V16/V15 或任意 JIANT 更新时直接选择 Install。', '从 Felucca、SKIFF、baudgirl 或其他自定义固件切换时，先选择 Return to official，让安装器保存备份并回到原厂，再重新打开安装器选择 Install。', '返回原厂时选择 M-VAVE 原版 FM-1.fwsc（V16 或 V15），安装器校验文件后写入。等待页面显示完成，不要中途拔线。'), 'Install or return to stock', ol(`Open the ${ext(installer, 'JIANT installer')} and connect the device.`, 'From stock V16/V15 or any JIANT version, choose Install.', 'When switching from Felucca, SKIFF, baudgirl or another custom firmware, first choose Return to official. Let it back up and restore stock, then reopen the installer and choose Install.', 'To return to stock, select the original M-VAVE FM-1.fwsc (V16 or V15). The installer validates it before writing. Wait for completion before disconnecting.')),
+    s('update-notes', '更新注意事项', ul('新款 FM-1（2026 年末批次）使用不同闪存芯片；较旧 JIANT 版本无法正常保存。V10.8.78 已包含修复。', '更新前确认目标版本和歌曲数量变化。保留第 7、8 首歌的旧工程备份；最新版安装器仍提供 V10.8.76 Classic。', '安装失败或黑屏时，记下 ABOUT 版本、安装器日志和设备状态，先从官方安装器说明执行恢复，不要手动写入地址。'), 'Update notes', ul('Late-2026 FM-1 units use a different flash chip; older JIANT versions could not save reliably. V10.8.78 includes the fix.', 'Check version and song-capacity changes before updating. Keep backups of older projects containing songs 7 or 8; the installer still offers V10.8.76 Classic.', 'If installation fails or the screen stays black, record the ABOUT version, installer log and device state. Follow the official recovery flow; do not write flash addresses manually.')),
+  ]);
+
+  add('shortcuts', ['速查', 'Reference'], ['常用按键', 'Common controls'], ['按屏幕确认当前操作，再使用快捷组合。', 'Check the screen before using a shortcut.'], 'shortcut undo redo tempo copy paste FX SEQ SAVE', ['manual', 'readme'], [
+    s('combinations', '组合键', table(['操作', '效果'], [['REC + A3', '撤销/重做。'], ['REC + B3', '切换量化录音。'], ['SEQ + E5 / F5', '复制/粘贴整条音序。'], ['GLO + G4', '撤销当前会话中的操作。'], ['GLO + A4', 'RESOUND，保留音符并替换整首歌曲的音色。'], ['HOME + SELECT', '打开歌曲 GENERATOR。'], ['按住 SEQ', '进入 SEQ EDIT，批量变换音序。'], ['按住 FX', '打开打击效果快捷层。']]), 'Shortcuts', table(['Action', 'Result'], [['REC + A3', 'Undo/redo.'], ['REC + B3', 'Toggle recording quantization.'], ['SEQ + E5 / F5', 'Copy/paste a full sequence.'], ['GLO + G4', 'Undo an operation in the current session.'], ['GLO + A4', 'RESOUND: change song sounds while keeping notes.'], ['HOME + SELECT', 'Open the song GENERATOR.'], ['Hold SEQ', 'Open SEQ EDIT for batch sequence changes.'], ['Hold FX', 'Open the punch-in effect layer.']])) ,
+    s('workflow', '保存工作流', ol('开始编辑前选定工程槽并检查覆盖提示。', '录制时用 REC 开始/结束，用 PLAY 控制传输；关键修改后按需保存工程。', '版本切换前导出完整备份；FM6 音色库另存 .syx。', '更新完成后先验证歌曲、轨道和外部连接，再清理旧备份。'), 'Safe workflow', ol('Choose the project slot and check overwrite prompts before editing.', 'Use REC to start/end recording and PLAY for transport; save after important edits.', 'Export a full backup before changing firmware; keep FM6 voice banks as .syx separately.', 'After updating, verify songs, tracks and external connections before removing old backups.')),
+  ]);
+
+  add('sources', ['参考', 'Reference'], ['版本与资料来源', 'Version and sources'], ['本教程基于 JIANT 公共版 V10.8.78，按源码与版本记录核对。', 'This guide follows JIANT public V10.8.78 and its pinned source.'], 'JIANT version sources baseline changelog firmware V10.8.78', ['readme', 'manual', 'changelog', 'source'], [
+    s('baseline', '版本基线', ul(`JIANT V10.8.78 为 2026-12-01 发布的公开版，源码基线为提交 ${c(sha)}。本地教程核对日期：2026-12-02。`, `V10.8.76 仍作为 Classic 版本提供。此前开发版、测试版和现行公开版的差异见${ext(refs.changelog[2], '版本记录')}。`, `操作细节以${ext(manual, '上游完整手册')}和固定提交源码为准。上游手册主要提供英文和西班牙文，本页中文为独立编写；未公开的控制映射不作推断。`), 'Version baseline', ul(`JIANT V10.8.78 is the public release dated 2026-12-01, pinned to source commit ${c(sha)}. This guide was checked 2026-12-02.`, `V10.8.76 remains available as Classic. See the ${ext(refs.changelog[2], 'changelog')} for differences among prior development, beta and public builds.`, `Operational detail follows the ${ext(manual, 'upstream manual')} and pinned source. The upstream manual is primarily English and Spanish; Chinese text here is independently written. Unpublished control mappings are not inferred.`)),
+    s('scope', '覆盖范围与限制', ul('本文覆盖面板、音源、鼓组、64 步音序、参数锁、歌曲编排、生成器、效果、调制、保存、MIDI/USB 与安装回退。', '具体旋钮分配会因引擎和页面变化；屏幕提示优先于概括性教程。生成器、音色公式与处理器占用也可能随固件版本变化。', `安装说明、DX7 导入和完整音色参数表见${ext(manual, '完整手册')}及${ext(studio, 'JIANT Studio')}。`), 'Coverage and limits', ul('This guide covers the panel, engines, drums, 64-step sequencing, parameter locks, song arrangement, generator, effects, modulation, saving, MIDI/USB and installation.', 'Knob assignments vary by engine and page; on-screen prompts take precedence. Generator content, sound formulas and CPU load can also change by release.', `See the ${ext(manual, 'complete manual')} and ${ext(studio, 'JIANT Studio')} for installer details, DX7 import and full parameter tables.`)),
+  ]);
+
+  const localePages = (language) => pages.map((page) => {
+    const index = language === 'zh' ? 0 : 1;
+    return {
+      id: page.id, group: page.group[index], title: page.title[index], summary: page.summary[index],
+      keywords: page.keywords, sources: page.sources,
+      sections: page.sections.map((section) => ({ id: section.id, ...section[language] })),
+    };
+  });
+  const localeSources = (language) => Object.fromEntries(Object.entries(refs).map(([key, [titleZh, titleEn, url]]) => [key, { title: language === 'zh' ? titleZh : titleEn, url }]));
+  window.FM1JiantLocales = Object.freeze({
+    zh: Object.freeze({ version: 'V10.8.78', checkedAt: '2026-12-02', pages: Object.freeze(localePages('zh')), sources: Object.freeze(localeSources('zh')) }),
+    en: Object.freeze({ version: 'V10.8.78', checkedAt: '2026-12-02', pages: Object.freeze(localePages('en')), sources: Object.freeze(localeSources('en')) }),
+  });
 })();
