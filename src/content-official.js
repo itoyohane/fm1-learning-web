@@ -35,7 +35,7 @@
           {
             "id": "first-loop",
             "title": "录制第一段 Pattern",
-            "body": "<ol class=\"steps\"><li>先保存已有内容，关闭 ARP 并进入 SEQ。选择一个不用的 Pattern，池内共有 16 个，每个最多 64 步。</li><li>依照当前 V16 屏幕标签设置长度和音色；不要照旧版第一页 Chain 和 Step 的旋钮位置操作。</li><li>停止时按 REC 进入录制，输入一段短旋律，再按 REC 退出。按 PLAY/STOP 播放，再按停止。</li><li>停止时 ALGORITHM 选编辑步，SELECT 翻参数页。按住一个音并用 ALGORITHM 选结束步后松键，可输入长音。</li><li>完成后打开 SAVE，选择 Pattern 或 ALL，确认 Pattern Saved。若提示 More Unsaved，继续保存其他修改。</li></ol><aside class=\"callout\"><p>在编排视图录制前，所选单元格必须已分配 Pattern；空格不能开始录制。新录制从第 1 步开始。完整入口与未知旋钮映射说明见<a href=\"#/official/step-recording\">步进音序</a>。</p></aside>",
+            "body": "<ol class=\"steps\"><li>先保存已有内容，关闭 ARP 并进入 SEQ。选择一个不用的 Pattern，池内共有 16 个，每个最多 64 步。</li><li>依照当前 V16 屏幕标签设置长度和音色；不要照旧版第一页 Chain 和 Step 的旋钮位置操作。</li><li>停止时按 REC 进入录制，输入一段短旋律，再按 REC 退出。按 PLAY/STOP 播放，再按停止。</li><li>停止时 ALGORITHM 选编辑步，SELECT 翻参数页。按住一个音并用 ALGORITHM 选结束步后松键，可输入长音。</li><li>完成后打开 SAVE，选择 Pattern 或 ALL，确认 Pattern Saved。若提示 More Unsaved，继续保存其他修改。</li></ol><aside class=\"callout\"><p>在编排视图录制前，所选单元格必须已分配 Pattern；空格不能开始录制。新录制从第 1 步开始。更多录制操作与旋钮说明见<a href=\"#/official/step-recording\">步进音序</a>。</p></aside>",
             "sources": [
               "v16"
             ]
@@ -71,7 +71,7 @@
           {
             "id": "octave",
             "title": "八度与半音移调",
-            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"操作 / 结果\"><table><thead><tr><th scope=\"col\">操作</th><th scope=\"col\">结果</th></tr></thead><tbody><tr><td><kbd>OCT−</kbd> / <kbd>OCT+</kbd></td><td>八度降低 / 升高，范围 −3 至 +3。</td></tr><tr><td>按住 OCT− / OCT+，转 ALGORITHM</td><td>设置向下 / 向上的键盘半音移调，最多各 12 个半音。</td></tr><tr><td>同时按 OCT− 和 OCT+</td><td>八度与键盘半音移调都归零。</td></tr></tbody></table></div><p>八度灯：0 时熄灭；±1 慢闪，±2 快闪，±3 常亮。键盘移调会自动保存为全局设置。</p>"
+            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"操作 / 结果\"><table><thead><tr><th scope=\"col\">操作</th><th scope=\"col\">结果</th></tr></thead><tbody><tr><td><kbd>OCT−</kbd> / <kbd>OCT+</kbd></td><td>八度降低 / 升高，范围 −3 至 +3。</td></tr><tr><td>按住 OCT− / OCT+，转 ALGORITHM</td><td>设置向下 / 向上的键盘半音移调，最多各 12 个半音。</td></tr><tr><td>同时按 OCT− 和 OCT+</td><td>八度与键盘半音移调都归零。</td></tr></tbody></table></div><p>八度灯：0 时熄灭；±1 慢闪，±2 快闪，±3 常亮。旧说明书记载键盘移调会自动保存，V16 的写入方式未确认。重启后请核对移调值。</p>"
           },
           {
             "id": "panic",
@@ -107,7 +107,7 @@
           {
             "id": "rename-copy",
             "title": "重命名与复制",
-            "body": "<p>旧说明书在 EDIT 内按琴键 GLO、SELECT 到第二页进入声音管理：Rename 用于改名，Copy Voice 用于复制。声音命名时旧版以 OP1–OP5 选择字符类别或删除、KNOB 3 改字符；以当前屏幕确认与取消提示为准。</p><ol class=\"steps\"><li>复制前保存要保留的声音，并查看当前设备 Copy Voice 对话框。</li><li>核对来源 Source 和目标 Destination 的编号与名称；来源是要读取的声音，目标是会被覆盖的位置。</li><li>只有目标确认无误时，按当前屏幕提示确认；要保留原目标则取消。</li><li>完成后核对声音和待保存状态，再用 SAVE → Preset 或 ALL 保留所需声音编辑。</li></ol><aside class=\"callout\"><p>V16 改进了复制窗口的源、目标和确认/取消显示，但没有公布新版具体旋钮映射。本教程不沿用旧版 KNOB 3/4 与 SELECT 的复制确认手势，以免误覆盖。</p></aside>",
+            "body": "<p>在 EDIT 内选琴键 GLO，查看屏幕是否显示 Rename 或 Copy Voice。旧 PDF 的页码、字符编辑与确认旋钮仅供旧版参考，V16 按当前屏幕提示操作。</p><ol class=\"steps\"><li>复制前保存要保留的声音，并查看当前设备 Copy Voice 对话框。</li><li>核对来源 Source 和目标 Destination 的编号与名称；来源是要读取的声音，目标是会被覆盖的位置。</li><li>只有目标确认无误时，按当前屏幕提示确认；要保留原目标则取消。</li><li>完成后核对声音和待保存状态，再用 SAVE → Preset 或 ALL 保留所需声音编辑。</li></ol><aside class=\"callout\"><p>V16 改进了复制窗口的源、目标和确认/取消显示，但没有公布新版具体旋钮映射。本教程不沿用旧版 KNOB 3/4 与 SELECT 的复制确认手势，以免误覆盖。</p></aside>",
             "sources": [
               "v16",
               "edit"
@@ -116,7 +116,7 @@
           {
             "id": "init",
             "title": "从基础音色开始",
-            "body": "<p>EDIT → 琴键 <kbd>GLO</kbd> → 第二页，右旋 KNOB 1 的 Init Voice，把当前音色参数重置为基础数值。适合学习 FM；它不是恢复全部预设库。</p><p>完成后<a href=\"#/official/saving\">保存修改</a>。整组重置见<a href=\"#/official/settings/reset\">全局设置</a>。</p>"
+            "body": "<p>先保存要保留的音色。在 EDIT 内选琴键 <kbd>GLO</kbd>，只有屏幕明确显示 Init Voice 时，才按对应控件初始化当前音色。第二页右转 KNOB 1 是旧说明书的操作，V16 的具体位置和手势未确认。</p><p>完成后<a href=\"#/official/saving\">保存修改</a>。整组重置见<a href=\"#/official/settings/reset\">全局设置</a>。</p>"
           }
         ]
       },
@@ -149,7 +149,7 @@
           {
             "id": "synthesis-global",
             "title": "EDIT 里的 GLO",
-            "body": "<p>在 EDIT 内按琴键 <kbd>GLO</kbd>，第一页依次是 Algorithm、Feedback、Osc Sync、Transpose；第二页用于初始化、命名和复制。</p><aside class=\"callout\"><p>琴键 <kbd>GLO</kbd> 编辑当前音色。面板上的 GLO 按钮打开 MIDI、力度和滑音等设备设置；两者不同。</p></aside>"
+            "body": "<p>在 EDIT 内按琴键 <kbd>GLO</kbd>，旧说明书第一页列出 Algorithm、Feedback、Osc Sync、Transpose，第二页是音色管理。V16 请按当前屏幕标签查找。</p><aside class=\"callout\"><p>琴键 <kbd>GLO</kbd> 编辑当前音色。面板上的 GLO 按钮打开 MIDI、力度和滑音等设备设置；两者不同。</p></aside>"
           }
         ]
       },
@@ -167,17 +167,17 @@
           {
             "id": "enable",
             "title": "选择并开启效果",
-            "body": "<ol class=\"steps\"><li>按 <kbd>FX</kbd>，转 <kbd>SELECT</kbd> 选效果；闪烁圆点表示当前选择。</li><li>右旋 KNOB 4 开启，左旋关闭。方块亮为开、暗为关。</li><li>KNOB 1–3 调当前效果参数；先用小幅度，再边弹边调。</li><li>再按 FX 返回首页。</li></ol>"
+            "body": "<ol class=\"steps\"><li>按 <kbd>FX</kbd>，转 <kbd>SELECT</kbd> 选效果；闪烁圆点表示当前选择。</li><li>用屏幕标明的 On/Off 控件开关当前效果。方块亮为开、暗为关。</li><li>按屏幕标签调整当前效果参数，从小幅度开始，边弹边听。</li><li>再按 FX 返回首页。</li></ol>"
           },
           {
             "id": "parameters",
-            "title": "参数速查",
-            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"效果 / KNOB 1 / KNOB 2 / KNOB 3\"><table><thead><tr><th scope=\"col\">效果</th><th scope=\"col\">KNOB 1</th><th scope=\"col\">KNOB 2</th><th scope=\"col\">KNOB 3</th></tr></thead><tbody><tr><td>Filter</td><td>LowPass / BandPass / HighPass</td><td>Cutoff (100–20000 Hz)</td><td>Q (0–100)</td></tr><tr><td>Reverb</td><td>Room / Hall / Plate</td><td>Decay</td><td>Mix</td></tr><tr><td>Delay</td><td>Decay</td><td>Rate</td><td>Mix</td></tr><tr><td>Distortion</td><td>Gain</td><td>Tone</td><td>Level</td></tr><tr><td>Chorus</td><td>Freq</td><td>Depth</td><td>Mix</td></tr><tr><td>Phaser</td><td>Freq</td><td>Depth</td><td>Mix</td></tr></tbody></table></div><p>Mix 控制干声与效果声的比例。新手先试 Reverb 的少量 Mix，再试 Delay；KNOB 4 始终用于当前效果开关。</p>"
+            "title": "效果参数（旧版旋钮布局参考）",
+            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"效果 / KNOB 1 / KNOB 2 / KNOB 3\"><table><thead><tr><th scope=\"col\">效果</th><th scope=\"col\">KNOB 1</th><th scope=\"col\">KNOB 2</th><th scope=\"col\">KNOB 3</th></tr></thead><tbody><tr><td>Filter</td><td>LowPass / BandPass / HighPass</td><td>Cutoff (100–20000 Hz)</td><td>Q (0–100)</td></tr><tr><td>Reverb</td><td>Room / Hall / Plate</td><td>Decay</td><td>Mix</td></tr><tr><td>Delay</td><td>Decay</td><td>Rate</td><td>Mix</td></tr><tr><td>Distortion</td><td>Gain</td><td>Tone</td><td>Level</td></tr><tr><td>Chorus</td><td>Freq</td><td>Depth</td><td>Mix</td></tr><tr><td>Phaser</td><td>Freq</td><td>Depth</td><td>Mix</td></tr></tbody></table></div><p>Mix 控制干声与效果声的比例。新手先试 Reverb 的少量 Mix，再试 Delay；旧 PDF 把效果开关列在 KNOB 4，V16 请核对当前屏幕标签。</p>"
           },
           {
             "id": "order",
             "title": "调整效果顺序",
-            "body": "<ol class=\"steps\"><li>在 FX 中选择要移动的效果。</li><li>按 <kbd>SEL</kbd> 抓住效果，圆点变常亮、SEL 灯亮。</li><li>转 SELECT，让该效果与相邻效果交换位置。</li><li>再按 SEL 放下。先试把 Distortion 放在 Reverb 前，听顺序如何改变结果。</li></ol><p>SEL 的排序功能仅在 FX 中生效；此处沿用官方说明书的 SEL 标签。</p>"
+            "body": "<ol class=\"steps\"><li>在 FX 中选择要移动的效果。</li><li>按 <kbd>SEL</kbd> 抓住效果，圆点变常亮、SEL 灯亮。</li><li>转 SELECT，让该效果与相邻效果交换位置。</li><li>再按 SEL 放下。先试把 Distortion 放在 Reverb 前，听顺序如何改变结果。</li></ol><p>这是旧 PDF 的排序手势。在 V16 上，先确认短按 SEL 后圆点变为常亮，再转 SELECT。长按 SEL 会进入共享 FX 组改名。</p>"
           },
           {
             "id": "library",
@@ -232,11 +232,11 @@
           {
             "id": "play",
             "title": "开始与停止",
-            "body": "<ol class=\"steps\"><li>先关闭 SEQ；看到 Disable SEQ to enter 时，回到 SEQ 模式再次按 SEQ 关闭。</li><li>按 <kbd>ARP</kbd>，灯亮后按住两个或三个琴键。</li><li>第一页 KNOB 1 先选 Up，KNOB 4 的 Tempo 可先设为 100。</li><li>松键停止；若 Latch 已开，关闭第二页的 Latch，或回 ARP 模式再按 ARP 关闭。</li></ol>"
+            "body": "<ol class=\"steps\"><li>先关闭 SEQ；看到 Disable SEQ to enter 时，回到 SEQ 模式再次按 SEQ 关闭。</li><li>按 <kbd>ARP</kbd>，灯亮后按住两个或三个琴键。</li><li>按屏幕上的 Mode 标签选择 Up，再将 Tempo 调到 100 BPM 试听。</li><li>松键停止；若 Latch 已开，按屏幕标签关闭 Latch，或回 ARP 模式再按 ARP 关闭。</li></ol>"
           },
           {
             "id": "pages",
-            "title": "两页参数",
+            "title": "ARP 参数（旧版布局参考）",
             "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"页 / KNOB 1 / KNOB 2 / KNOB 3 / KNOB 4\"><table><thead><tr><th scope=\"col\">页</th><th scope=\"col\">KNOB 1</th><th scope=\"col\">KNOB 2</th><th scope=\"col\">KNOB 3</th><th scope=\"col\">KNOB 4</th></tr></thead><tbody><tr><td>1</td><td>Mode</td><td>Octave (1–4)</td><td>Rate</td><td>Tempo (30–300)</td></tr><tr><td>2</td><td>Gate (20–100%)</td><td>Swing (50–75%)</td><td>Latch</td><td>Sync</td></tr></tbody></table></div><p>Rate 是音符节奏细分；Gate 越低越短促；Swing 50% 为均匀节奏。Latch 松键后继续，按新键换音；Sync 开启后跟随外部 MIDI 时钟。</p>"
           },
           {
@@ -247,7 +247,7 @@
           {
             "id": "external",
             "title": "外部键盘也能触发琶音",
-            "body": "<p>V16 的 ARP 同时接受机身键盘和外部 MIDI 音符提供和弦，不必切换输入来源。先检查 MIDI 接收通道、ARP 状态、Latch 与 Sync；Latch 开启时松键仍会继续，长按 PLAY/STOP 可紧急停音。旧说明书的两页参数在上方保留作基础参考，V16 未公布 ARP 全部新页的逐旋钮表。</p>",
+            "body": "<p>V16 的 ARP 同时接受机身键盘和外部 MIDI 音符提供和弦，不必切换输入来源。先检查 MIDI 接收通道、ARP 状态、Latch 与 Sync；Latch 开启时松键仍会继续，长按 PLAY/STOP 可紧急停音。</p>",
             "sources": [
               "v16"
             ]
@@ -314,7 +314,7 @@
           {
             "id": "long-rest",
             "title": "长音、空步与反复触发",
-            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"任务 / V16 操作与边界\"><table><thead><tr><th scope=\"col\">任务</th><th scope=\"col\">V16 操作与边界</th></tr></thead><tbody><tr><td>长音</td><td>停止或录制时按住琴键，用 ALGORITHM 选结束步后松开；SELECT 负责翻页，不再照旧版移动步。</td></tr><tr><td>改已有位置</td><td>停止或录制时先用 ALGORITHM 定位，检查屏幕游标后再输入；已有内容可能被修改。</td></tr><tr><td>留空</td><td>移动到需要的位置，未写入的步保持空白。清除已有音符时使用当前页 Clear 提示，先核对目标。</td></tr><tr><td>Ratchet</td><td>对含 Note On 的步设置 ×1 / ×2 / ×3 / ×4，在一步时长内反复触发；不增加总步数。</td></tr><tr><td>Ratchet 的限制</td><td>停止或录制时编辑；空步和只有 Note Off 的步不产生反复触发。</td></tr><tr><td>Rate</td><td>每步可保留自己的节奏细分；播放当前 Pattern 时，Rate 显示当前播放步所存的值。</td></tr></tbody></table></div><p>V16 发布说明确认了上述行为，但未给出所有新页的 K1–K4 分配。以当前设备的标签为准，不复制旧三页参数表。</p>",
+            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"任务 / V16 操作与边界\"><table><thead><tr><th scope=\"col\">任务</th><th scope=\"col\">V16 操作与边界</th></tr></thead><tbody><tr><td>长音</td><td>停止或录制时按住琴键，用 ALGORITHM 选结束步后松开；SELECT 负责翻页，不再照旧版移动步。</td></tr><tr><td>改已有位置</td><td>停止或录制时先用 ALGORITHM 定位，检查屏幕游标后再输入；已有内容可能被修改。</td></tr><tr><td>留空</td><td>移动到需要的位置，未写入的步保持空白。如需删除单步，先确认设备明确显示删除范围。旧版的 Clear 旋钮位置不适用，V16 的单步删除手势未确认。</td></tr><tr><td>Ratchet</td><td>对含 Note On 的步设置 ×1 / ×2 / ×3 / ×4，在一步时长内反复触发；不增加总步数。</td></tr><tr><td>Ratchet 的限制</td><td>停止或录制时编辑；空步和只有 Note Off 的步不产生反复触发。</td></tr><tr><td>Rate</td><td>每步可保留自己的节奏细分；播放当前 Pattern 时，Rate 显示当前播放步所存的值。</td></tr></tbody></table></div><p>V16 发布说明确认了上述行为，但未给出所有新页的 K1–K4 分配。以当前设备的标签为准，不复制旧三页参数表。</p>",
             "sources": [
               "v16"
             ]
@@ -405,7 +405,7 @@
           {
             "id": "reset",
             "title": "重置与降级前",
-            "body": "<p>先导出声音库，再在 GLOBE 数据管理页寻找 Reset Patches，按屏幕提示核对目标和确认。V16 已调整全局页面，不再把 Reset Patches 固定写成旧版第二页 KNOB 1。</p><p>旧说明书将恢复对象描述为上一次导入的声音；V16 发布说明未重新解释此功能，不能保证恢复原始出厂库或修复所有保存失败。降级前另存当前库和配置，不能假定 V16 的编排、共享 FX 与旧固件互通。</p>",
+            "body": "<p>先导出声音库。如果 GLOBE 数据管理页显示 Reset Patches，核对屏幕上的恢复目标后再确认。V16 已调整全局页面，不再把 Reset Patches 固定写成旧版第二页 KNOB 1。</p><p>旧说明书将恢复对象描述为上一次导入的声音；V16 发布说明未重新解释此功能，不能保证恢复原始出厂库或修复所有保存失败。降级前另存当前库和配置，不能假定 V16 的编排、共享 FX 与旧固件互通。</p>",
             "sources": [
               "v16"
             ]
@@ -445,7 +445,7 @@
           {
             "id": "messages",
             "title": "V16 控制消息",
-            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"消息 / 作用与限制\"><table><thead><tr><th scope=\"col\">消息</th><th scope=\"col\">作用与限制</th></tr></thead><tbody><tr><td>Note On / Off、力度、Pitch Bend</td><td>按各 Voice 接收通道演奏。多个 Voice 可响应同一个通道。</td></tr><tr><td>CC1 / CC2 / CC4</td><td>继续作为声音调制控制，不能沿用它们作新版 FX 控制。</td></tr><tr><td>CC7</td><td>主音量。</td></tr><tr><td>CC11（0–127）</td><td>Expression，作用于通道匹配的 Voice。</td></tr><tr><td>CC121</td><td>只将匹配 Voice 的 Expression 恢复到 127，不是完整控制器重置。</td></tr><tr><td>Program Change 0–127</td><td>声音预设编号显示为 001–128，注意软件的 0/1 起点差异。</td></tr><tr><td>时钟 / ARP</td><td>ARP 接受机身与外部 MIDI 和弦触发，不用切输入来源；跟随时钟时仍需正确连接和 Sync 设置。</td></tr></tbody></table></div><p>新版 FX 连续使用 CC70–93，按 Effect Ch 接收；旧版 CC0–23 已停用。完整对应表见下一节。</p>",
+            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"消息 / 作用与限制\"><table><thead><tr><th scope=\"col\">消息</th><th scope=\"col\">作用与限制</th></tr></thead><tbody><tr><td>Note On / Off、力度、Pitch Bend</td><td>按各 Voice 接收通道演奏。多个 Voice 可响应同一个通道。</td></tr><tr><td>CC1 / CC2 / CC4</td><td>继续作为声音调制控制，不能沿用它们作新版 FX 控制。</td></tr><tr><td>CC7</td><td>主音量。</td></tr><tr><td>CC11（0–127）</td><td>Expression，作用于通道匹配的 Voice。</td></tr><tr><td>CC121</td><td>只将匹配 Voice 的 Expression 恢复到 127，不是完整控制器重置。</td></tr><tr><td>Program Change 0–127</td><td>旧 PDF 记录的预设切换范围为 0–127，对应屏幕编号 001–128。V16 在多部件和 SEQ 中的具体切换目标未确认。</td></tr><tr><td>时钟 / ARP</td><td>ARP 接受机身与外部 MIDI 和弦触发，不用切输入来源；跟随时钟时仍需正确连接和 Sync 设置。</td></tr></tbody></table></div><p>新版 FX 连续使用 CC70–93，按 Effect Ch 接收；旧版 CC0–23 已停用。完整对应表见下一节。</p>",
             "sources": [
               "v16"
             ]
@@ -508,7 +508,7 @@
           {
             "id": "reset",
             "title": "数据管理与旧版重置边界",
-            "body": "<p>GLOBE 最后主页面用于数据管理，并显示固件版本。重置前先使用 Bank Export 保留声音，按当前 Reset Patches 提示确认对象。旧说明书写的是恢复上一次导入的库，V16 没有重新明确这一功能的存储含义。</p><aside class=\"callout\"><p>不要将重置声音库当成复原所有 FX、Voice、编排和全局参数，也不要按旧第二页的位置盲转旋钮。具体备份与保存范围见<a href=\"#/official/saving\">保存与音色库</a>。</p></aside>",
+            "body": "<p>GLOBE 最后主页面用于数据管理，并显示固件版本。重置前先使用 Bank Export 保留声音，仅在屏幕显示 Reset Patches 并明确标出恢复对象时确认。旧说明书写的是恢复上一次导入的库，V16 没有重新明确这一功能的存储含义。</p><aside class=\"callout\"><p>不要将重置声音库当成复原所有 FX、Voice、编排和全局参数，也不要按旧第二页的位置盲转旋钮。具体备份与保存范围见<a href=\"#/official/saving\">保存与音色库</a>。</p></aside>",
             "sources": [
               "v16"
             ]
@@ -559,7 +559,7 @@
           {
             "id": "context",
             "title": "避免把其他版本手势混进来",
-            "body": "<ul><li>PRESETS 在 V16 SEQ 中有效：先选 FX 或 Pattern，不能继续写成一律停用。</li><li>SEQ 移动步用 ALGORITHM；SELECT 翻页，不照旧版 REC + SELECT 规则。</li><li>SAVE 按修改类型写入，不把 .syx Bank 当作完整整机备份。</li><li>ARP / SEQ 的互斥与 ENV / EDIT 基础手势来自旧 PDF；V16 没有逐项重述的部分已按来源边界标注。</li><li>官方闭源 V16、FM1 Open、Felucca、SLOOP、SKIFF 是不同固件，不能互借菜单、槽位和撤销组合键。</li></ul>",
+            "body": "<ul><li>PRESETS 在 V16 SEQ 中有效：先选 FX 或 Pattern，不能继续写成一律停用。</li><li>SEQ 移动步用 ALGORITHM；SELECT 翻页，不照旧版 REC + SELECT 规则。</li><li>SAVE 按修改类型写入，不把 .syx Bank 当作完整整机备份。</li><li>ARP / SEQ 的互斥与 ENV / EDIT 基础手势来自旧 PDF；V16 没有逐项重述的部分已按来源边界标注。</li><li>官方闭源 V16、FM1 Open、Felucca、SLOOP、SKIFF、JIANT 是不同固件，不能互借菜单、槽位和撤销组合键。</li></ul>",
             "sources": [
               "v16"
             ]
@@ -875,7 +875,7 @@
           {
             "id": "octave",
             "title": "Octaves and semitones",
-            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Action / Result\"><table><thead><tr><th scope=\"col\">Action</th><th scope=\"col\">Result</th></tr></thead><tbody><tr><td><kbd>OCT−</kbd> / <kbd>OCT+</kbd></td><td>Shift down / up by an octave, from −3 to +3.</td></tr><tr><td>Hold OCT− / OCT+ and turn ALGORITHM</td><td>Set downward / upward keyboard transpose, up to 12 semitones in either direction.</td></tr><tr><td>Press OCT− and OCT+ together</td><td>Reset both the octave and keyboard transpose.</td></tr></tbody></table></div><p>Octave indicator: off at 0, slow blinking at ±1, fast blinking at ±2, and solid at ±3. Keyboard transpose is saved globally.</p>"
+            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Action / Result\"><table><thead><tr><th scope=\"col\">Action</th><th scope=\"col\">Result</th></tr></thead><tbody><tr><td><kbd>OCT−</kbd> / <kbd>OCT+</kbd></td><td>Shift down / up by an octave, from −3 to +3.</td></tr><tr><td>Hold OCT− / OCT+ and turn ALGORITHM</td><td>Set downward / upward keyboard transpose, up to 12 semitones in either direction.</td></tr><tr><td>Press OCT− and OCT+ together</td><td>Reset both the octave and keyboard transpose.</td></tr></tbody></table></div><p>Octave indicator: off at 0, slow blinking at ±1, fast blinking at ±2, and solid at ±3. The older manual describes automatic saving for keyboard transpose. V16 persistence is unconfirmed. Check the transpose value after restarting.</p>"
           },
           {
             "id": "panic",
@@ -911,7 +911,7 @@
           {
             "id": "rename-copy",
             "title": "Rename or copy",
-            "body": "<p>The older manual reaches sound management by pressing the keyboard GLO key inside EDIT and selecting page 2: Rename changes the name and Copy Voice copies a sound. Its naming procedure uses OP1–OP5 for character categories/deletion and KNOB 3 for characters; follow the current confirmation/cancel prompts.</p><ol class=\"steps\"><li>Save sounds you need to preserve and inspect the current Copy Voice dialog.</li><li>Check both Source and Destination numbers and names. Source is read; Destination is the location that will be overwritten.</li><li>Confirm using the currently displayed control only after checking the destination, or cancel to preserve it.</li><li>Check the resulting sound and unsaved state, then keep wanted sound edits with SAVE → Preset or ALL.</li></ol><aside class=\"callout\"><p>V16 changes the copy dialog’s source, destination and confirm/cancel presentation without publishing its revised knob mapping. The old KNOB 3/4 and SELECT copy-confirm gestures are therefore not asserted for V16.</p></aside>",
+            "body": "<p>In EDIT, select the keyboard GLO key and look for Rename or Copy Voice on screen. The older PDF’s page, character editing and confirmation controls apply to the old layout. Follow the prompts on V16.</p><ol class=\"steps\"><li>Save sounds you need to preserve and inspect the current Copy Voice dialog.</li><li>Check both Source and Destination numbers and names. Source is read; Destination is the location that will be overwritten.</li><li>Confirm using the currently displayed control only after checking the destination, or cancel to preserve it.</li><li>Check the resulting sound and unsaved state, then keep wanted sound edits with SAVE → Preset or ALL.</li></ol><aside class=\"callout\"><p>V16 changes the copy dialog’s source, destination and confirm/cancel presentation without publishing its revised knob mapping. The old KNOB 3/4 and SELECT copy-confirm gestures are therefore not asserted for V16.</p></aside>",
             "sources": [
               "v16",
               "edit"
@@ -920,7 +920,7 @@
           {
             "id": "init",
             "title": "Start from a basic voice",
-            "body": "<p>Go to EDIT → keyboard <kbd>GLO</kbd> → page 2 and turn KNOB 1, Init Voice, right to reset the current voice parameters to basic values. This is useful for learning FM; it does not reset all preset banks.</p><p>Then <a href=\"#/official/saving\">save your edits</a>. For bank resets, see <a href=\"#/official/settings/reset\">Global settings</a>.</p>"
+            "body": "<p>Save the voice you want to keep. In EDIT, select the keyboard <kbd>GLO</kbd> key and use the control labeled Init Voice only if it appears on screen. Turning KNOB 1 right on page 2 is from the older manual. The exact V16 location and gesture are unconfirmed.</p><p>Then <a href=\"#/official/saving\">save your edits</a>. For bank resets, see <a href=\"#/official/settings/reset\">Global settings</a>.</p>"
           }
         ]
       },
@@ -953,7 +953,7 @@
           {
             "id": "synthesis-global",
             "title": "GLO inside EDIT",
-            "body": "<p>In EDIT, select the keyboard <kbd>GLO</kbd> function. Page 1 contains Algorithm, Feedback, Osc Sync, and Transpose. Page 2 contains initialization, naming, and copying.</p><aside class=\"callout\"><p>Keyboard <kbd>GLO</kbd> edits the voice. The panel GLO button opens device MIDI, velocity, and glide settings. They are separate controls.</p></aside>"
+            "body": "<p>In EDIT, select the keyboard <kbd>GLO</kbd> function. The older manual lists Algorithm, Feedback, Osc Sync, and Transpose on page 1 and voice management on page 2. Follow the screen labels on V16.</p><aside class=\"callout\"><p>Keyboard <kbd>GLO</kbd> edits the voice. The panel GLO button opens device MIDI, velocity, and glide settings. They are separate controls.</p></aside>"
           }
         ]
       },
@@ -971,17 +971,17 @@
           {
             "id": "enable",
             "title": "Choose and enable an effect",
-            "body": "<ol class=\"steps\"><li>Press <kbd>FX</kbd> and turn <kbd>SELECT</kbd> to select an effect; the blinking dot marks it.</li><li>Turn KNOB 4 right to enable or left to disable. Bright boxes are on; dim boxes are off.</li><li>Adjust KNOB 1–3 while playing. Start with small changes.</li><li>Press FX again to return home.</li></ol>"
+            "body": "<ol class=\"steps\"><li>Press <kbd>FX</kbd> and turn <kbd>SELECT</kbd> to select an effect; the blinking dot marks it.</li><li>Use the control labeled On/Off on screen. Bright boxes are on and dim boxes are off.</li><li>Follow the screen labels and make small adjustments while playing.</li><li>Press FX again to return home.</li></ol>"
           },
           {
             "id": "parameters",
-            "title": "Parameter reference",
-            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Effect / KNOB 1 / KNOB 2 / KNOB 3\"><table><thead><tr><th scope=\"col\">Effect</th><th scope=\"col\">KNOB 1</th><th scope=\"col\">KNOB 2</th><th scope=\"col\">KNOB 3</th></tr></thead><tbody><tr><td>Filter</td><td>LowPass / BandPass / HighPass</td><td>Cutoff (100–20000 Hz)</td><td>Q (0–100)</td></tr><tr><td>Reverb</td><td>Room / Hall / Plate</td><td>Decay</td><td>Mix</td></tr><tr><td>Delay</td><td>Decay</td><td>Rate</td><td>Mix</td></tr><tr><td>Distortion</td><td>Gain</td><td>Tone</td><td>Level</td></tr><tr><td>Chorus</td><td>Freq</td><td>Depth</td><td>Mix</td></tr><tr><td>Phaser</td><td>Freq</td><td>Depth</td><td>Mix</td></tr></tbody></table></div><p>Mix balances dry and processed sound. Try a little Reverb Mix first, then Delay. KNOB 4 always toggles the selected effect.</p>"
+            "title": "Effect parameters (older knob layout reference)",
+            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Effect / KNOB 1 / KNOB 2 / KNOB 3\"><table><thead><tr><th scope=\"col\">Effect</th><th scope=\"col\">KNOB 1</th><th scope=\"col\">KNOB 2</th><th scope=\"col\">KNOB 3</th></tr></thead><tbody><tr><td>Filter</td><td>LowPass / BandPass / HighPass</td><td>Cutoff (100–20000 Hz)</td><td>Q (0–100)</td></tr><tr><td>Reverb</td><td>Room / Hall / Plate</td><td>Decay</td><td>Mix</td></tr><tr><td>Delay</td><td>Decay</td><td>Rate</td><td>Mix</td></tr><tr><td>Distortion</td><td>Gain</td><td>Tone</td><td>Level</td></tr><tr><td>Chorus</td><td>Freq</td><td>Depth</td><td>Mix</td></tr><tr><td>Phaser</td><td>Freq</td><td>Depth</td><td>Mix</td></tr></tbody></table></div><p>Mix balances dry and processed sound. Try a little Reverb Mix first, then Delay. The older PDF assigns effect On/Off to KNOB 4. Check the current screen labels on V16.</p>"
           },
           {
             "id": "order",
             "title": "Reorder effects",
-            "body": "<ol class=\"steps\"><li>Select an effect in FX.</li><li>Press <kbd>SEL</kbd> to grab it. The dot and SEL indicator become solid.</li><li>Turn SELECT to swap it with neighboring effects.</li><li>Press SEL again to release. Try Distortion before Reverb and listen to the difference.</li></ol><p>SEL reordering works only in FX. This guide uses the SEL label from the official manual.</p>"
+            "body": "<ol class=\"steps\"><li>Select an effect in FX.</li><li>Press <kbd>SEL</kbd> to grab it. The dot and SEL indicator become solid.</li><li>Turn SELECT to swap it with neighboring effects.</li><li>Press SEL again to release. Try Distortion before Reverb and listen to the difference.</li></ol><p>This is the reorder gesture from the older PDF. On V16, check that a tap of SEL makes the dot solid before turning SELECT. Holding SEL opens shared FX group renaming.</p>"
           },
           {
             "id": "library",
@@ -1036,11 +1036,11 @@
           {
             "id": "play",
             "title": "Start and stop",
-            "body": "<ol class=\"steps\"><li>Disable SEQ first. If Disable SEQ to enter appears, return to SEQ mode and press SEQ again to disable it.</li><li>Press <kbd>ARP</kbd> and hold two or three keys once the indicator is lit.</li><li>On page 1, choose Up with KNOB 1 and try Tempo 100 with KNOB 4.</li><li>Release the keys to stop. If Latch is on, disable Latch on page 2, or return to ARP mode and press ARP again to disable it.</li></ol>"
+            "body": "<ol class=\"steps\"><li>Disable SEQ first. If Disable SEQ to enter appears, return to SEQ mode and press SEQ again to disable it.</li><li>Press <kbd>ARP</kbd> and hold two or three keys once the indicator is lit.</li><li>Find Mode on screen and choose Up, then try a Tempo of 100 BPM.</li><li>Release the keys to stop. If Latch is on, find Latch on screen and turn it off, or return to ARP mode and press ARP again to disable it.</li></ol>"
           },
           {
             "id": "pages",
-            "title": "Two parameter pages",
+            "title": "ARP parameters (older layout reference)",
             "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Page / KNOB 1 / KNOB 2 / KNOB 3 / KNOB 4\"><table><thead><tr><th scope=\"col\">Page</th><th scope=\"col\">KNOB 1</th><th scope=\"col\">KNOB 2</th><th scope=\"col\">KNOB 3</th><th scope=\"col\">KNOB 4</th></tr></thead><tbody><tr><td>1</td><td>Mode</td><td>Octave (1–4)</td><td>Rate</td><td>Tempo (30–300)</td></tr><tr><td>2</td><td>Gate (20–100%)</td><td>Swing (50–75%)</td><td>Latch</td><td>Sync</td></tr></tbody></table></div><p>Rate sets rhythmic subdivision. Lower Gate makes notes shorter; Swing 50% is even timing. Latch continues after release and new keys change the notes. Sync follows external MIDI clock.</p>"
           },
           {
@@ -1051,7 +1051,7 @@
           {
             "id": "external",
             "title": "Trigger ARP from external keys",
-            "body": "<p>V16 accepts chord input from both onboard keys and external MIDI without selecting an input source. Check receive channel, ARP state, Latch and Sync. Latch can continue after release; hold PLAY/STOP for emergency silence. The older two-page table remains as a basic reference; the V16 release does not publish a replacement knob-by-knob ARP table.</p>",
+            "body": "<p>V16 accepts chord input from both onboard keys and external MIDI without selecting an input source. Check receive channel, ARP state, Latch and Sync. Latch can continue after release; hold PLAY/STOP for emergency silence.</p>",
             "sources": [
               "v16"
             ]
@@ -1118,7 +1118,7 @@
           {
             "id": "long-rest",
             "title": "Sustains, rests and ratchets",
-            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Task / V16 operation and boundary\"><table><thead><tr><th scope=\"col\">Task</th><th scope=\"col\">V16 operation and boundary</th></tr></thead><tbody><tr><td>Sustained note</td><td>While stopped or recording, hold a key and turn ALGORITHM to its ending step before releasing. SELECT changes pages.</td></tr><tr><td>Edit an existing position</td><td>Locate with ALGORITHM while stopped or recording and check the cursor before entering notes; existing content can change.</td></tr><tr><td>Leave a rest</td><td>Move to the required position and leave unwritten steps empty. To erase existing content use the current Clear prompt and check its target.</td></tr><tr><td>Ratchet</td><td>Set ×1 / ×2 / ×3 / ×4 on a step containing Note On events to retrigger within that step without increasing pattern length.</td></tr><tr><td>Ratchet limits</td><td>Edit while stopped or recording. Empty and Note-Off-only steps do not retrigger.</td></tr><tr><td>Rate</td><td>Steps retain their own rhythmic subdivisions. While viewing the playing pattern, Rate shows the current playback step’s stored value.</td></tr></tbody></table></div><p>The V16 release confirms these behaviors but does not publish every revised K1–K4 assignment. Follow the device labels instead of the obsolete three-page table.</p>",
+            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Task / V16 operation and boundary\"><table><thead><tr><th scope=\"col\">Task</th><th scope=\"col\">V16 operation and boundary</th></tr></thead><tbody><tr><td>Sustained note</td><td>While stopped or recording, hold a key and turn ALGORITHM to its ending step before releasing. SELECT changes pages.</td></tr><tr><td>Edit an existing position</td><td>Locate with ALGORITHM while stopped or recording and check the cursor before entering notes; existing content can change.</td></tr><tr><td>Leave a rest</td><td>Move to the required position and leave unwritten steps empty. Before deleting one step, check that the device explicitly shows what will be erased. The older Clear knob assignment does not apply. A V16 gesture for deleting a single step is unconfirmed.</td></tr><tr><td>Ratchet</td><td>Set ×1 / ×2 / ×3 / ×4 on a step containing Note On events to retrigger within that step without increasing pattern length.</td></tr><tr><td>Ratchet limits</td><td>Edit while stopped or recording. Empty and Note-Off-only steps do not retrigger.</td></tr><tr><td>Rate</td><td>Steps retain their own rhythmic subdivisions. While viewing the playing pattern, Rate shows the current playback step’s stored value.</td></tr></tbody></table></div><p>The V16 release confirms these behaviors but does not publish every revised K1–K4 assignment. Follow the device labels instead of the obsolete three-page table.</p>",
             "sources": [
               "v16"
             ]
@@ -1209,7 +1209,7 @@
           {
             "id": "reset",
             "title": "Before reset or downgrade",
-            "body": "<p>Export the sound banks first, then locate Reset Patches in GLOBE data management and follow its target/confirmation prompts. V16 reorganizes global pages, so the old page-2 KNOB 1 location is not asserted.</p><p>The older manual describes restoring the last imported sounds. The V16 release does not redefine this operation; a reset is not guaranteed to restore original factory banks or cure every write failure. Keep separate copies of banks and configuration before downgrading; V16 arrangement/shared-FX compatibility with older firmware is not assumed.</p>",
+            "body": "<p>Export the sound banks first. If Reset Patches appears in GLOBE data management, check the restoration target shown on screen before confirming. V16 reorganizes global pages, so the old page-2 KNOB 1 location is not asserted.</p><p>The older manual describes restoring the last imported sounds. The V16 release does not redefine this operation; a reset is not guaranteed to restore original factory banks or cure every write failure. Keep separate copies of banks and configuration before downgrading; V16 arrangement/shared-FX compatibility with older firmware is not assumed.</p>",
             "sources": [
               "v16"
             ]
@@ -1249,7 +1249,7 @@
           {
             "id": "messages",
             "title": "V16 control messages",
-            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Message / Behavior and boundary\"><table><thead><tr><th scope=\"col\">Message</th><th scope=\"col\">Behavior and boundary</th></tr></thead><tbody><tr><td>Notes, velocity and pitch bend</td><td>Address parts on their receive channels; several parts can respond to one channel.</td></tr><tr><td>CC1 / CC2 / CC4</td><td>Remain sound-modulation controls, not the replacement FX map.</td></tr><tr><td>CC7</td><td>Master volume.</td></tr><tr><td>CC11, 0–127</td><td>Expression for parts matching the message channel.</td></tr><tr><td>CC121</td><td>Restores Expression to 127 for matching parts only; not a full controller reset.</td></tr><tr><td>Program Change 0–127</td><td>Displayed sound numbers are 001–128; check the controller’s numbering convention.</td></tr><tr><td>Clock / ARP</td><td>ARP accepts both onboard and external-MIDI chords without selecting an input source. External sync still requires actual clock and the appropriate Sync setting.</td></tr></tbody></table></div><p>Shared FX now receive continuous CC70–93 on Effect Ch. The previous CC0–23 FX map is inactive; see the next section.</p>",
+            "body": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Message / Behavior and boundary\"><table><thead><tr><th scope=\"col\">Message</th><th scope=\"col\">Behavior and boundary</th></tr></thead><tbody><tr><td>Notes, velocity and pitch bend</td><td>Address parts on their receive channels; several parts can respond to one channel.</td></tr><tr><td>CC1 / CC2 / CC4</td><td>Remain sound-modulation controls, not the replacement FX map.</td></tr><tr><td>CC7</td><td>Master volume.</td></tr><tr><td>CC11, 0–127</td><td>Expression for parts matching the message channel.</td></tr><tr><td>CC121</td><td>Restores Expression to 127 for matching parts only; not a full controller reset.</td></tr><tr><td>Program Change 0–127</td><td>The older PDF documents 0–127 for preset changes, corresponding to display numbers 001–128. The exact V16 destination in multitimbral operation and SEQ is unconfirmed.</td></tr><tr><td>Clock / ARP</td><td>ARP accepts both onboard and external-MIDI chords without selecting an input source. External sync still requires actual clock and the appropriate Sync setting.</td></tr></tbody></table></div><p>Shared FX now receive continuous CC70–93 on Effect Ch. The previous CC0–23 FX map is inactive; see the next section.</p>",
             "sources": [
               "v16"
             ]
@@ -1312,7 +1312,7 @@
           {
             "id": "reset",
             "title": "Data management and reset boundaries",
-            "body": "<p>The last GLOBE main page provides data management and the firmware version. Export sound banks before resetting and follow the current Reset Patches prompt. The older manual describes the last imported bank; V16 does not restate the storage semantics.</p><aside class=\"callout\"><p>A bank reset is not assumed to restore every FX group, part, arrangement and global parameter. Do not turn knobs blindly using obsolete page positions. See <a href=\"#/official/saving\">Saving and banks</a> for scope.</p></aside>",
+            "body": "<p>The last GLOBE main page provides data management and the firmware version. Export sound banks before resetting and confirm only if the screen shows Reset Patches and identifies the restoration target. The older manual describes the last imported bank; V16 does not restate the storage semantics.</p><aside class=\"callout\"><p>A bank reset is not assumed to restore every FX group, part, arrangement and global parameter. Do not turn knobs blindly using obsolete page positions. See <a href=\"#/official/saving\">Saving and banks</a> for scope.</p></aside>",
             "sources": [
               "v16"
             ]
@@ -1363,7 +1363,7 @@
           {
             "id": "context",
             "title": "Avoid mixing firmware gestures",
-            "body": "<ul><li>PRESETS remains active in V16 SEQ: choose FX or a Pattern first.</li><li>ALGORITHM moves the SEQ step and SELECT changes pages; do not copy the old REC + SELECT rule.</li><li>SAVE writes selected categories. A DX7 bank .syx is not a full-device backup.</li><li>ARP / SEQ mutual exclusion and basic ENV / EDIT gestures come from the older PDF; un-restated behavior is identified by source.</li><li>Closed stock V16, FM1 Open, Felucca, SLOOP and SKIFF are different firmwares. Their menus, slots and undo gestures are not interchangeable.</li></ul>",
+            "body": "<ul><li>PRESETS remains active in V16 SEQ: choose FX or a Pattern first.</li><li>ALGORITHM moves the SEQ step and SELECT changes pages; do not copy the old REC + SELECT rule.</li><li>SAVE writes selected categories. A DX7 bank .syx is not a full-device backup.</li><li>ARP / SEQ mutual exclusion and basic ENV / EDIT gestures come from the older PDF; un-restated behavior is identified by source.</li><li>Stock V16, FM1 Open, Felucca, SLOOP, SKIFF and JIANT are separate firmwares. Their menus, slots and undo gestures are not interchangeable.</li></ul>",
             "sources": [
               "v16"
             ]
