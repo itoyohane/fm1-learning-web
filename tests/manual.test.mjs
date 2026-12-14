@@ -71,6 +71,19 @@ test('all chapters and sections have unique, valid routes and real source refere
   }
 });
 
+test('official V16 long-note instructions use ALGORITHM for the ending step in both languages', () => {
+  for (const language of ['zh', 'en']) {
+    const manual = firmwares.official.locales[language];
+    const section = manual.pages.find((page) => page.id === 'step-recording')?.sections.find((item) => item.id === 'long-rest');
+    assert.ok(section, `${language}: long-rest section exists`);
+    assert.match(section.body, /ALGORITHM/);
+    assert.match(section.body, /SELECT/);
+    assert.match(section.body, language === 'zh' ? /按住琴键.{0,40}ALGORITHM.{0,30}结束步/ : /hold a key.{0,50}ALGORITHM.{0,30}ending step/i);
+    assert.match(section.body, language === 'zh' ? /SELECT 负责翻页/ : /SELECT changes pages/i);
+    assert.doesNotMatch(section.body, language === 'zh' ? /SELECT.{0,12}(选|定)结束步/ : /SELECT.{0,40}(select|choose|set) the ending step/i);
+  }
+});
+
 test('every course cross-link resolves to an existing chapter and section', () => {
   for (const page of pages) for (const section of page.sections) {
     for (const match of section.body.matchAll(/href="(#\/[^"]+)"/g)) {
